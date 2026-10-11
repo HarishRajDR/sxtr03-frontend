@@ -1,8 +1,14 @@
+"use client";
+
 import { ChevronsRight } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { ViewTransition } from "react";
 import { Button } from "@/components/ui/Button";
 
 export default function Home() {
+  const router = useRouter();
+
   return (
     <main className="grid min-h-[calc(100svh-56px)] lg:grid-cols-2">
       <div className="flex flex-col px-10 py-9 lg:px-15 justify-between">
@@ -16,7 +22,7 @@ export default function Home() {
             }
           </p>
           <div className="flex gap-3 mt-5">
-            <Button>
+            <Button onClick={() => router.push("/setup")}>
               <span>{"Start Tool"}</span>
               <ChevronsRight size={16} />
             </Button>
@@ -56,9 +62,11 @@ export default function Home() {
           </p>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block border-l border-l-zinc-900">
-        <div className="animated-gradient absolute inset-0 h-full w-full"></div>
-      </div>
+      <ViewTransition name="gradient" share={"expand"} default="none">
+        <div className="relative hidden min-h-[calc(100svh-56px)] lg:block border-l border-l-zinc-900">
+          <div className="animated-gradient absolute inset-0 w-full"></div>
+        </div>
+      </ViewTransition>
     </main>
   );
 }

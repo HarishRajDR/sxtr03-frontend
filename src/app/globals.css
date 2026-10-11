@@ -3,6 +3,10 @@
 :root {
   --background: #090b0c;
   --foreground: #f9fbfb;
+
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --duration-move: 400ms;
 }
 
 @theme inline {
@@ -359,4 +363,53 @@ body {
     overlay, normal, normal, normal, normal, normal, normal, normal;
   will-change: transform, opacity;
   contain: paint;
+}
+
+::view-transition-old(.expand) {
+  height: 100%;
+  opacity: 1;
+}
+
+::view-transition-group(.expand) {
+  animation-duration: 150ms;
+  animation-timing-function: linear(
+    0,
+    0.003 0.5%,
+    0.013 1%,
+    0.029 1.6%,
+    0.051 2.2%,
+    0.112 3.6%,
+    0.311 7.7%,
+    0.404 9.8%,
+    0.459 11.2%,
+    0.51 12.6%,
+    0.557 14%,
+    0.602 15.5%,
+    0.645 17.1%,
+    0.683 18.7%,
+    0.72 20.4%,
+    0.754 22.2%,
+    0.785 24.1%,
+    0.813 26%,
+    0.838 28%,
+    0.861 30.2%,
+    0.882 32.4%,
+    0.9 34.8%,
+    0.917 37.3%,
+    0.931 40%,
+    0.944 42.8%,
+    0.955 45.9%,
+    0.965 49.2%,
+    0.972 52.7%,
+    0.984 60.5%,
+    0.992 70.2%,
+    0.997 82.5%,
+    1
+  );
+  opacity: 1;
+}
+
+::view-transition-new(.expand) {
+  height: 100%;
+  opacity: 1;
 }
