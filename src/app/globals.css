@@ -1,23 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #090b0c;
-  --limon: #7ccf00;
+  --background: #090b0c;
+  --foreground: #f9fbfb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--limon);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #090b0c;
-    --foreground: #f9fbfb;
-    --limon: #9ae600;
-  }
 }
 
 body {
