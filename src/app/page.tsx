@@ -1,9 +1,64 @@
-import Header from "@/components/Header";
+import { ChevronsRight } from "lucide-react";
+import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 
 export default function Home() {
   return (
-    <main>
-      <Header />
+    <main className="grid min-h-[calc(100svh-56px)] lg:grid-cols-2">
+      <div className="flex flex-col px-10 py-9 lg:px-15 justify-between">
+        <div className="flex flex-col gap-3.5 mt-4">
+          <h1 className="text-3xl font-bold lg:text-5xl">
+            {"Every lap has a story worth telling."}
+          </h1>
+          <p className="lg:w-[80%]">
+            {
+              "Explore the numbers behind every lap with interactive telemetry, driver comparisons, and race data built for the curious."
+            }
+          </p>
+          <div className="flex gap-3 mt-5">
+            <Button>
+              <span>{"Start Tool"}</span>
+              <ChevronsRight size={16} />
+            </Button>
+            <Button variant="secondary">
+              <Image
+                src={"/static/images/github.svg"}
+                alt="GitHub logo"
+                width={16}
+                height={16}
+              />
+              <span>{"GitHub"}</span>
+            </Button>
+          </div>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-xs text-neutral-500">
+            {"Powered by "}
+            <a
+              className="underline hover:text-white"
+              href="https://docs.fastf1.dev/"
+              target="_blank"
+              rel="noopener"
+            >
+              {"FastF1"}
+            </a>
+          </p>
+          <p className="text-xs text-neutral-500">
+            {"© 2026 "}
+            <a
+              className="underline hover:text-white"
+              href="https://harishraj.in/"
+              target="_blank"
+              rel="noopener"
+            >
+              {"Harish Raj D R"}
+            </a>
+          </p>
+        </div>
+      </div>
+      <div className="relative hidden bg-muted lg:block border-l border-l-zinc-900">
+        <div className="animated-gradient absolute inset-0 h-full w-full"></div>
+      </div>
     </main>
   );
 }
