@@ -25,7 +25,8 @@ const button = tv({
         "border-black/10 bg-neutral-900 hover:bg-neutral-800 text-neutral-100",
       destructive:
         "bg-red-700 hover:bg-red-800 data-[pressed]:bg-red-900 text-white",
-      quiet: "border-0 bg-transparent hover:bg-neutral-900 text-neutral-100",
+      quiet:
+        "border-0 bg-transparent hover:bg-neutral-900 text-neutral-500 hover:text-white",
     },
     isDisabled: {
       true: "hover:bg-neutral-800 border-transparent bg-neutral-800 text-neutral-600 forced-colors:text-[GrayText] cursor-not-allowed",
