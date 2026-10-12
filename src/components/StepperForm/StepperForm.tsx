@@ -1,15 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import type { StepperIndicatorProps } from "@/lib/types";
 import { Button } from "../ui/Button";
 import DriverSelector from "./DriverSelector";
 import ModeSelector from "./ModeSelector";
 import RaceSelector from "./RaceSelector";
 
-function StepperForm() {
-  const [currentStep, setCurrentStep] = useState<number>(1);
-
+function StepperForm({
+  currentStep,
+  setCurrentStep,
+}: {
+  currentStep: number;
+  setCurrentStep: Dispatch<SetStateAction<number>>;
+}) {
   const router = useRouter();
 
   const goToPrevious = () => {
@@ -42,7 +47,7 @@ function StepperForm() {
 
   return (
     <div>
-      <div className="flex w-3xs h-64 overflow-x-hidden overscroll-x-contain scrollbar-none snap-x snap-mandatory scroll-smooth">
+      <div className="flex w-full h-64 overflow-x-hidden overscroll-x-contain scrollbar-none snap-x snap-mandatory scroll-smooth">
         <ModeSelector />
         <RaceSelector />
         <DriverSelector />
@@ -66,5 +71,23 @@ function StepperForm() {
     </div>
   );
 }
+
+export const StepperIndicators = (props: StepperIndicatorProps) => {
+  const router = useRouter();
+
+  return (
+    <Button
+      onClick={() => {
+        props.setCurrentStep(props.id);
+        router.push(`/setup#step-${props.id}`);
+      }}
+      className="w-full h-full flex-1"
+      variant="quiet"
+    >
+      <h2>{props.name}</h2>
+      <p>{props.description}</p>
+    </Button>
+  );
+};
 
 export default StepperForm;

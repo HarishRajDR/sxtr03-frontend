@@ -2,11 +2,16 @@
 
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { ViewTransition } from "react";
-import StepperForm from "@/components/StepperForm/StepperForm";
+import { useState, ViewTransition } from "react";
+import StepperForm, {
+  StepperIndicators,
+} from "@/components/StepperForm/StepperForm";
 import { Button } from "@/components/ui/Button";
+import { Separator } from "@/components/ui/Separator";
 
 export default function Setup() {
+  const [currentStep, setCurrentStep] = useState<number>(1);
+
   const router = useRouter();
 
   return (
@@ -19,7 +24,35 @@ export default function Setup() {
           </Button>
         </div>
         <div>
-          <StepperForm />
+          <div className="flex items-center">
+            <StepperIndicators
+              currentStep={currentStep}
+              setCurrentStep={setCurrentStep}
+              name={"Select Mode"}
+              description=""
+              id={1}
+            />
+            <Separator className={currentStep >= 2 ? "bg-lime-500" : ""} />
+            <StepperIndicators
+              currentStep={currentStep}
+              setCurrentStep={setCurrentStep}
+              name={"Select Race"}
+              description=""
+              id={2}
+            />
+            <Separator className={currentStep === 3 ? "bg-lime-500" : ""} />
+            <StepperIndicators
+              currentStep={currentStep}
+              setCurrentStep={setCurrentStep}
+              name={"Select Drivers and Lap"}
+              description=""
+              id={3}
+            />
+          </div>
+          <StepperForm
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
+          />
         </div>
       </article>
       <ViewTransition name="gradient" share={"expand"} default="none">
