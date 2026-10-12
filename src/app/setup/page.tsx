@@ -3,6 +3,7 @@
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, ViewTransition } from "react";
+import { twMerge } from "tailwind-merge";
 import StepperForm, {
   StepperIndicators,
 } from "@/components/StepperForm/StepperForm";
@@ -15,8 +16,8 @@ export default function Setup() {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-[calc(100svh-56px)] items-center justify-center">
-      <article className="flex flex-col bg-background p-4 rounded-3xl drop-shadow-lg">
+    <div className="flex w-full min-h-[calc(100svh-56px)] items-center justify-center lg:px-96">
+      <article className="flex w-full flex-col bg-background p-4 rounded-3xl lg:drop-shadow-lg">
         <div className="flex items-center justify-between gap-4">
           <Button variant="quiet" onClick={() => router.push("/")}>
             <ChevronLeft size={16} />
@@ -24,28 +25,35 @@ export default function Setup() {
           </Button>
         </div>
         <div>
-          <div className="flex items-center">
+          <div className="flex items-center gap-4">
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
               name={"Select Mode"}
-              description=""
               id={1}
             />
-            <Separator className={currentStep >= 2 ? "bg-lime-500" : ""} />
+            <Separator
+              className={twMerge(
+                "flex-1",
+                currentStep >= 2 ? "bg-lime-500" : "",
+              )}
+            />
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
               name={"Select Race"}
-              description=""
               id={2}
             />
-            <Separator className={currentStep === 3 ? "bg-lime-500" : ""} />
+            <Separator
+              className={twMerge(
+                "flex-1",
+                currentStep === 3 ? "bg-lime-500" : "",
+              )}
+            />
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
-              name={"Select Drivers and Lap"}
-              description=""
+              name={"Select Drivers"}
               id={3}
             />
           </div>

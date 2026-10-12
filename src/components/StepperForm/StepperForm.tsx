@@ -1,7 +1,9 @@
 "use client";
 
+import { CircleCheck, CircleDashed } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Dispatch, SetStateAction } from "react";
+import { twMerge } from "tailwind-merge";
 import type { StepperIndicatorProps } from "@/lib/types";
 import { Button } from "../ui/Button";
 import DriverSelector from "./DriverSelector";
@@ -52,7 +54,7 @@ function StepperForm({
         <RaceSelector />
         <DriverSelector />
       </div>
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center mt-5">
         <Button
           variant="secondary"
           type="button"
@@ -81,11 +83,24 @@ export const StepperIndicators = (props: StepperIndicatorProps) => {
         props.setCurrentStep(props.id);
         router.push(`/setup#step-${props.id}`);
       }}
-      className="w-full h-full flex-1"
+      className="flex w-64 h-18 gap-2 flex-1"
       variant="quiet"
     >
-      <h2>{props.name}</h2>
-      <p>{props.description}</p>
+      {props.currentStep > props.id ? (
+        <CircleCheck size={16} className="text-lime-500" />
+      ) : (
+        <CircleDashed size={16} />
+      )}
+      <div className="flex flex-col items-start">
+        <p
+          className={twMerge(
+            "text-white",
+            props.currentStep > props.id ? "text-lime-500" : "",
+          )}
+        >
+          {props.name}
+        </p>
+      </div>
     </Button>
   );
 };
