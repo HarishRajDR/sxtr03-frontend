@@ -64,7 +64,7 @@ export default function Home() {
       </div>
       <ViewTransition name="gradient" share={"expand"} default="none">
         <div className="relative hidden min-h-[calc(100svh-56px)] lg:block border-l border-l-zinc-900">
-          <div className="animated-gradient absolute inset-0 w-full"></div>
+          <div className="mesh-gradient absolute inset-0 w-full"></div>
         </div>
       </ViewTransition>
     </main>

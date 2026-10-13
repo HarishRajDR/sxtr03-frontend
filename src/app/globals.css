@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
   --background: #090b0c;
@@ -19,350 +20,38 @@ body {
   color: var(--foreground);
 }
 
-/* Hero Image: Isolatedmix 02 */
-@keyframes isolatedmix02 {
-  0% {
-    --s-start-1: 13%;
-    --s-end-1: 57%;
-    --y-1: 66%;
-    --x-1: 23%;
-    --c-1: hsla(166, 71%, 29%, 1);
-    --c-2: hsla(88, 72%, 47%, 1);
-    --y-2: 9%;
-    --x-2: 98%;
-    --s-start-2: 13%;
-    --s-end-2: 57%;
-    --s-start-3: 31.423358623798077%;
-    --s-end-3: 81.65057356278976%;
-    --y-3: 17%;
-    --c-3: hsla(87, 91%, 23%, 1);
-    --x-3: 92%;
-    --c-4: hsla(87, 91%, 23%, 1);
-    --y-4: 93%;
-    --x-4: 93%;
-    --s-start-4: 5%;
-    --s-end-4: 53.251442290924416%;
-    --c-5: hsla(200, 14%, 4%, 1);
-    --s-start-5: 13%;
-    --s-end-5: 65%;
-    --y-5: 90%;
-    --x-5: 5%;
-    --x-6: 5%;
-    --y-6: 90%;
-    --c-6: rgb(28, 34, 38);
-    --s-start-6: 13%;
-    --s-end-6: 65%;
-  }
-
-  100% {
-    --s-start-1: 9;
-    --s-end-1: 73;
-    --y-1: 80%;
-    --x-1: 10%;
-    --c-1: hsla(87, 91%, 23%, 1);
-    --c-2: hsla(125, 73%, 33%, 1);
-    --y-2: 77%;
-    --x-2: 28%;
-    --s-start-2: 9;
-    --s-end-2: 73;
-    --s-start-3: 9;
-    --s-end-3: 73;
-    --y-3: 97%;
-    --c-3: hsla(125, 100%, 17%, 1);
-    --x-3: 41%;
-    --c-4: hsla(169, 90%, 21%, 1);
-    --y-4: 83%;
-    --x-4: 66%;
-    --s-start-4: 9;
-    --s-end-4: 73;
-    --c-5: hsla(131, 48%, 34%, 1);
-    --s-start-5: 9;
-    --s-end-5: 73;
-    --y-5: 47%;
-    --x-5: 18%;
-    --x-6: 45%;
-    --y-6: 72%;
-    --c-6: hsla(83, 91%, 9%, 1);
-    --s-start-6: 9;
-    --s-end-6: 73;
-  }
-}
-
-@property --y-0 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 28%;
-}
-
-@property --x-0 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 14%;
-}
-
-@property --c-0 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(200, 14%, 4%, 1);
-}
-
-@property --s-start-0 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 3.434065934065934%;
-}
-
-@property --s-end-0 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 47.35935437548292%;
-}
-
-@property --s-start-1 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 13%;
-}
-
-@property --s-end-1 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 57%;
-}
-
-@property --y-1 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 66%;
-}
-
-@property --x-1 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 23%;
-}
-
-@property --c-1 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(166, 71%, 29%, 1);
-}
-
-@property --c-2 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(88, 72%, 47%, 1);
-}
-
-@property --y-2 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 9%;
-}
-
-@property --x-2 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 98%;
-}
-
-@property --s-start-2 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 13%;
-}
-
-@property --s-end-2 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 57%;
-}
-
-@property --s-start-3 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 31.423358623798077%;
-}
-
-@property --s-end-3 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 81.65057356278976%;
-}
-
-@property --y-3 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 17%;
-}
-
-@property --c-3 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(87, 91%, 23%, 1);
-}
-
-@property --x-3 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 92%;
-}
-
-@property --c-4 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(87, 91%, 23%, 1);
-}
-
-@property --y-4 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 93%;
-}
-
-@property --x-4 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 93%;
-}
-
-@property --s-start-4 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 5%;
-}
-
-@property --s-end-4 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 53.251442290924416%;
-}
-
-@property --c-5 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(200, 14%, 4%, 1);
-}
-
-@property --s-start-5 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 13%;
-}
-
-@property --s-end-5 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 65%;
-}
-
-@property --y-5 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 90%;
-}
-
-@property --x-5 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 5%;
-}
-
-@property --x-6 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 5%;
-}
-
-@property --y-6 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 90%;
-}
-
-@property --c-6 {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: hsla(200, 14%, 4%, 1);
-}
-
-@property --s-start-6 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 13%;
-}
-
-@property --s-end-6 {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 65%;
-}
-
-.animated-gradient {
-  --y-0: 28%;
-  --x-0: 14%;
-  --c-0: hsla(200, 14%, 4%, 1);
-  --y-1: 66%;
-  --x-1: 23%;
-  --c-1: hsla(166, 71%, 29%, 1);
-  --c-2: hsla(88, 72%, 47%, 1);
-  --y-2: 9%;
-  --x-2: 98%;
-  --y-3: 17%;
-  --c-3: hsla(87, 91%, 23%, 1);
-  --x-3: 92%;
-  --c-4: hsla(87, 91%, 23%, 1);
-  --y-4: 93%;
-  --x-4: 93%;
-  --c-5: hsla(200, 14%, 4%, 1);
-  --y-5: 90%;
-  --x-5: 5%;
-  --x-6: 5%;
-  --y-6: 90%;
-  --c-6: hsla(200, 14%, 4%, 1);
-  background-color: hsla(200, 14%, 4%, 1);
+/* Hero Image: FabricLive 48 */
+/* https://www.mshr.app/mesh/1789647728315 */
+.mesh-gradient {
+  background-color: hsla(83, 65%, 44%, 1);
   background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 2369 2369' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 3000 3000' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
     radial-gradient(
-      circle at var(--x-0) var(--y-0),
-      var(--c-0) var(--s-start-0),
-      transparent var(--s-end-0)
+      circle at 78.13979026192946% 77.7275868878357%,
+      hsla(83, 65%, 44%, 1) 0%,
+      transparent 40%
     ),
     radial-gradient(
-      circle at var(--x-1) var(--y-1),
-      var(--c-1) var(--s-start-1),
-      transparent var(--s-end-1)
+      circle at 41.24011281120332% 7.349365620063191%,
+      hsla(146, 100%, 30%, 1) 0%,
+      transparent 53%
     ),
     radial-gradient(
-      circle at var(--x-2) var(--y-2),
-      var(--c-2) var(--s-start-2),
-      transparent var(--s-end-2)
+      circle at 30.45395973807054% 90.73175849131121%,
+      hsla(146, 100%, 30%, 1) 0%,
+      transparent 30%
     ),
     radial-gradient(
-      circle at var(--x-3) var(--y-3),
-      var(--c-3) var(--s-start-3),
-      transparent var(--s-end-3)
+      circle at 96.80510081690872% 13.392945300157978%,
+      hsla(184, 61%, 46%, 1) 0%,
+      transparent 77%
     ),
     radial-gradient(
-      circle at var(--x-4) var(--y-4),
-      var(--c-4) var(--s-start-4),
-      transparent var(--s-end-4)
-    ),
-    radial-gradient(
-      circle at var(--x-5) var(--y-5),
-      var(--c-5) var(--s-start-5),
-      transparent var(--s-end-5)
-    ),
-    radial-gradient(
-      circle at var(--x-6) var(--y-6),
-      var(--c-6) var(--s-start-6),
-      transparent var(--s-end-6)
+      circle at 56.0787976530083% 51.94232573064771%,
+      hsla(184, 61%, 46%, 1) 0%,
+      transparent 42%
     );
-  animation: isolatedmix02 10s linear infinite alternate;
-  background-blend-mode:
-    overlay, normal, normal, normal, normal, normal, normal, normal;
-  will-change: transform, opacity;
-  contain: paint;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal;
 }
 
 ::view-transition-old(.expand) {
@@ -371,41 +60,8 @@ body {
 }
 
 ::view-transition-group(.expand) {
-  animation-duration: 150ms;
-  animation-timing-function: linear(
-    0,
-    0.003 0.5%,
-    0.013 1%,
-    0.029 1.6%,
-    0.051 2.2%,
-    0.112 3.6%,
-    0.311 7.7%,
-    0.404 9.8%,
-    0.459 11.2%,
-    0.51 12.6%,
-    0.557 14%,
-    0.602 15.5%,
-    0.645 17.1%,
-    0.683 18.7%,
-    0.72 20.4%,
-    0.754 22.2%,
-    0.785 24.1%,
-    0.813 26%,
-    0.838 28%,
-    0.861 30.2%,
-    0.882 32.4%,
-    0.9 34.8%,
-    0.917 37.3%,
-    0.931 40%,
-    0.944 42.8%,
-    0.955 45.9%,
-    0.965 49.2%,
-    0.972 52.7%,
-    0.984 60.5%,
-    0.992 70.2%,
-    0.997 82.5%,
-    1
-  );
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
   opacity: 1;
 }
 

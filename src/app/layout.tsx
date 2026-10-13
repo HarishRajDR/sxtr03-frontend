@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ReactLenis } from "lenis/react";
 import { ViewTransition } from "react";
 import Header from "@/components/Header";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ViewTransition>
           <Header />
           {children}
+          <ReactLenis root />
         </ViewTransition>
       </body>
     </html>
