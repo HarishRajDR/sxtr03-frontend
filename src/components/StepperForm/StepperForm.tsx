@@ -49,7 +49,7 @@ function StepperForm({
 
   return (
     <div>
-      <div className="flex w-full h-64 overflow-x-hidden overscroll-x-contain scrollbar-none snap-x snap-mandatory scroll-smooth">
+      <div className="flex w-full h-full overflow-x-hidden overscroll-x-contain scrollbar-none snap-x snap-mandatory scroll-smooth">
         <ModeSelector />
         <RaceSelector />
         <DriverSelector />

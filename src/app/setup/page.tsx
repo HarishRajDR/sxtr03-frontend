@@ -16,8 +16,8 @@ export default function Setup() {
   const router = useRouter();
 
   return (
-    <div className="flex w-full min-h-[calc(100svh-56px)] items-center justify-center lg:px-96">
-      <article className="flex w-full flex-col bg-background p-4 rounded-3xl lg:drop-shadow-lg">
+    <div className="flex w-full min-h-[calc(100svh-56px)] items-center justify-center overflow-y-hidden">
+      <article className="flex w-full flex-col bg-background p-4 rounded-3xl lg:drop-shadow-lg max-w-2xl">
         <div className="flex items-center justify-between gap-4">
           <Button variant="quiet" onClick={() => router.push("/")}>
             <ChevronLeft size={16} />
