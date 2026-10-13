@@ -60,7 +60,7 @@ body {
 }
 
 ::view-transition-group(.expand) {
-  animation-duration: 1000ms;
+  animation-duration: 500ms;
   animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
   opacity: 1;
 }
