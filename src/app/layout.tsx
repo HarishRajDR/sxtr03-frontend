@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ReactLenis } from "lenis/react";
 import { ViewTransition } from "react";
+import DetailsProvider from "@/components/DetailsProvider";
 import Header from "@/components/Header";
 
 const sansFont = Plus_Jakarta_Sans({
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         <ViewTransition>
           <Header />
-          {children}
+          <DetailsProvider>{children}</DetailsProvider>
           <ReactLenis root />
         </ViewTransition>
       </body>
