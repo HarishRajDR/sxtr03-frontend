@@ -1,0 +1,269 @@
+{
+  "year": 2024,
+  "rounds": [
+    {
+      "round": 1,
+      "event": "Bahrain Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 2,
+      "event": "Saudi Arabian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 3,
+      "event": "Australian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 4,
+      "event": "Japanese Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 5,
+      "event": "Chinese Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 6,
+      "event": "Miami Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 7,
+      "event": "Emilia Romagna Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 8,
+      "event": "Monaco Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 9,
+      "event": "Canadian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 10,
+      "event": "Spanish Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 11,
+      "event": "Austrian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 12,
+      "event": "British Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 13,
+      "event": "Hungarian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 14,
+      "event": "Belgian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 15,
+      "event": "Dutch Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 16,
+      "event": "Italian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 17,
+      "event": "Azerbaijan Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 18,
+      "event": "Singapore Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 19,
+      "event": "United States Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 20,
+      "event": "Mexico City Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 21,
+      "event": "São Paulo Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 22,
+      "event": "Las Vegas Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 23,
+      "event": "Qatar Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Sprint Qualifying",
+        "Sprint",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 24,
+      "event": "Abu Dhabi Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    }
+  ]
+}

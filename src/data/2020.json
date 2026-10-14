@@ -1,0 +1,190 @@
+{
+  "year": 2020,
+  "rounds": [
+    {
+      "round": 1,
+      "event": "Austrian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 2,
+      "event": "Styrian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 3,
+      "event": "Hungarian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 4,
+      "event": "British Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 5,
+      "event": "70th Anniversary Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 6,
+      "event": "Spanish Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 7,
+      "event": "Belgian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 8,
+      "event": "Italian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 9,
+      "event": "Tuscan Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 10,
+      "event": "Russian Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 11,
+      "event": "Eifel Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 12,
+      "event": "Portuguese Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 13,
+      "event": "Emilia Romagna Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 14,
+      "event": "Turkish Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 15,
+      "event": "Bahrain Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 16,
+      "event": "Sakhir Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    },
+    {
+      "round": 17,
+      "event": "Abu Dhabi Grand Prix",
+      "sessions": [
+        "Practice 1",
+        "Practice 2",
+        "Practice 3",
+        "Qualifying",
+        "Race"
+      ]
+    }
+  ]
+}
