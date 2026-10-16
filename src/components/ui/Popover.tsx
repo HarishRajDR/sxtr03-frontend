@@ -37,6 +37,7 @@ export function Popover({
       className={composeRenderProps(className, (className, renderProps) =>
         styles({ ...renderProps, className }),
       )}
+      data-lenis-prevent
     >
       {showArrow && (
         <OverlayArrow className="group">

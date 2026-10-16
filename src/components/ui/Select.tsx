@@ -69,10 +69,10 @@ export function Select<T, M extends "single" | "multiple" = "single">({
       </Button>
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
-      <Popover className="min-w-(--trigger-width)">
+      <Popover className="min-w-(--trigger-width) max-h-64 overflow-y-auto">
         <ListBox
           items={items}
-          className="outline-hidden box-border p-1 max-h-[inherit] overflow-auto [clip-path:inset(0_0_0_0_round_.75rem)]"
+          className="outline-hidden box-border p-1 [clip-path:inset(0_0_0_0_round_.75rem)] scrollbar-thin"
         >
           {children}
         </ListBox>
