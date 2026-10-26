@@ -6,3 +6,24 @@ export type StepperIndicatorProps = {
   name: string;
   setCurrentStep: Dispatch<SetStateAction<number>>;
 };
+
+export type RaceData = {
+  year: number;
+  rounds: Round[];
+};
+
+export type Round = {
+  round: number;
+  event: string;
+  sessions: Session[];
+};
+
+export type Session =
+  | "Practice 1"
+  | "Practice 2"
+  | "Practice 3"
+  | "Sprint"
+  | "Sprint Shootout"
+  | "Sprint Qualifying"
+  | "Qualifying"
+  | "Race";

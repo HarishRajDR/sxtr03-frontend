@@ -11,11 +11,11 @@ type ContextType = {
   year: number;
   setYear: (value: number) => void;
 
-  round: number | undefined;
-  setRound: (value: number) => void;
+  round: string | undefined;
+  setRound: (value: string) => void;
 
-  session: number | undefined;
-  setSession: (value: number) => void;
+  session: string | undefined;
+  setSession: (value: string) => void;
 
   driver1: string;
   setDriver1: (value: string) => void;
@@ -35,8 +35,8 @@ const DetailsContext = createContext<ContextType | null>(null);
 export default function DetailsProvider({ children }: { children: ReactNode }) {
   const [mode, _setMode] = useState<ModeType>("individual-mode");
   const [year, _setYear] = useState<number>(2018);
-  const [round, _setRound] = useState<number | undefined>();
-  const [session, _setSession] = useState<number | undefined>();
+  const [round, _setRound] = useState<string | undefined>();
+  const [session, _setSession] = useState<string | undefined>();
   const [driver1, _setDriver1] = useState<string>("");
   const [driver2Lap, _setDriver2Lap] = useState<number | undefined>();
   const [driver2, _setDriver2] = useState<string>("");
@@ -50,11 +50,11 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     _setYear(value);
   };
 
-  const setRound = (value: number) => {
+  const setRound = (value: string) => {
     _setRound(value);
   };
 
-  const setSession = (value: number) => {
+  const setSession = (value: string) => {
     _setSession(value);
   };
 

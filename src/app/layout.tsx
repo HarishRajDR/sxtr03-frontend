@@ -23,8 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ViewTransition>
           <Header />
           <DetailsProvider>{children}</DetailsProvider>
-          <ReactLenis root />
         </ViewTransition>
+        <ReactLenis />
       </body>
     </html>
   );
