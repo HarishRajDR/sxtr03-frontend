@@ -28,6 +28,8 @@ type ContextType = {
 
   driver2Lap?: number | undefined;
   setDriver2Lap?: (value: number) => void;
+
+  resetValues: () => void;
 };
 
 const DetailsContext = createContext<ContextType | null>(null);
@@ -74,6 +76,12 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     _setDriver2Lap(value);
   };
 
+  const resetValues = () => {
+    _setYear(2018);
+    _setRound(undefined);
+    _setSession(undefined);
+  };
+
   const details = {
     mode,
     setMode,
@@ -91,6 +99,7 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     setDriver2,
     driver2Lap,
     setDriver2Lap,
+    resetValues,
   };
 
   return (

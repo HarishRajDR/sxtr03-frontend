@@ -31,7 +31,7 @@ function RaceSelector({
   const [sessionItems, setSessionItems] = useState<Session[]>([]);
 
   const router = useRouter();
-  const { setYear, setRound, setSession } = useDetails();
+  const { setYear, setRound, setSession, resetValues } = useDetails();
 
   const fetchRaceData = async (year: number | null) => {
     if (year) {
@@ -161,7 +161,12 @@ function RaceSelector({
             {"Previous"}
           </Button>
           <div className="flex gap-2.5">
-            <Button type="reset" isDisabled={!selectedYear} variant="secondary">
+            <Button
+              type="reset"
+              isDisabled={!selectedYear}
+              variant="secondary"
+              onClick={resetValues}
+            >
               {"Reset"}
             </Button>
             <Button type="submit" isDisabled={buttonDisabled()}>
