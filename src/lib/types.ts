@@ -5,6 +5,7 @@ export type StepperIndicatorProps = {
   id: number;
   name: string;
   setCurrentStep: Dispatch<SetStateAction<number>>;
+  disabled?: boolean;
 };
 
 export type RaceData = {

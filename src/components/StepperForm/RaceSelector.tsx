@@ -58,7 +58,7 @@ function RaceSelector({
   return (
     <div
       id="step-2"
-      className="w-full h-full shrink-0 flex flex-col items-center justify-center snap-start px-3.5"
+      className="w-full h-full shrink-0 flex flex-col items-center justify-center snap-start"
     >
       <Form
         className="w-full"

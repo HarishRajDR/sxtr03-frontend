@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, ViewTransition } from "react";
 import { twMerge } from "tailwind-merge";
+import { useDetails } from "@/components/DetailsProvider";
 import StepperForm, {
   StepperIndicators,
 } from "@/components/StepperForm/StepperForm";
@@ -12,6 +13,7 @@ import { Separator } from "@/components/ui/Separator";
 
 export default function Setup() {
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const { session } = useDetails();
 
   const router = useRouter();
 
@@ -25,11 +27,11 @@ export default function Setup() {
           </Button>
         </div>
         <div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 my-4">
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
-              name={"Select Mode"}
+              name={"Mode"}
               id={1}
             />
             <Separator
@@ -41,7 +43,7 @@ export default function Setup() {
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
-              name={"Select Race"}
+              name={"Race"}
               id={2}
             />
             <Separator
@@ -53,8 +55,9 @@ export default function Setup() {
             <StepperIndicators
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
-              name={"Select Drivers"}
+              name={"Drivers"}
               id={3}
+              disabled={!session}
             />
           </div>
           <StepperForm

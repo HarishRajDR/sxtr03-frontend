@@ -34,19 +34,25 @@ export const StepperIndicators = (props: StepperIndicatorProps) => {
         props.setCurrentStep(props.id);
         router.push(`/setup#step-${props.id}`);
       }}
-      className="flex w-64 h-18 gap-2 flex-1"
+      className={twMerge(
+        "flex w-64 h-14 gap-2 flex-1",
+        props.currentStep === props.id && "bg-neutral-900",
+        props.currentStep > props.id && "bg-lime-500/20",
+        props.currentStep < props.id && "text-lime-500/20",
+      )}
       variant="quiet"
+      isDisabled={props.disabled}
     >
       {props.currentStep > props.id ? (
-        <CircleCheck size={16} className="text-lime-500" />
+        <CircleCheck size={12} className="text-lime-500" />
       ) : (
-        <CircleDashed size={16} />
+        <CircleDashed size={12} />
       )}
       <div className="flex flex-col items-start">
         <p
           className={twMerge(
-            "text-white",
-            props.currentStep > props.id ? "text-lime-500" : "",
+            props.currentStep === props.id && "text-white",
+            props.currentStep > props.id && "text-lime-500",
           )}
         >
           {props.name}
