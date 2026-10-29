@@ -23,7 +23,7 @@ type ContextType = {
   driver1Lap: string;
   setDriver1Lap: (value: string) => void;
 
-  driver2?: string;
+  driver2: string;
   setDriver2: (value: string) => void;
 
   driver2Lap: string;
