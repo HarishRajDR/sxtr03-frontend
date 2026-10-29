@@ -28,3 +28,27 @@ export type Session =
   | "Sprint Qualifying"
   | "Qualifying"
   | "Race";
+
+export type Drivers = {
+  DriverNumber: string;
+  FullName: string;
+  TeamName: string;
+  TeamColor: string;
+  ClassifiedPosition: string;
+  Laps: Lap[];
+};
+
+export type Lap = {
+  DriverNumber: string;
+  Position: number | null;
+  LapNumber: number;
+  LapTime: number | null;
+  Sector1Time: number | null;
+  Sector2Time: number | null;
+  Sector3Time: number | null;
+  Compound: string;
+  TyreLife: number | null;
+  TrackStatus: string;
+  Deleted?: boolean;
+  DeletedReason?: string | null;
+};
