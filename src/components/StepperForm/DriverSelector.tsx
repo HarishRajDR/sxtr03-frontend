@@ -107,17 +107,12 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     const driver2 = formData.get("driver2")?.toString();
     const driver2Lap = formData.get("driver2Lap")?.toString();
 
-    console.log("d1", driver1, "d1Lap", driver1Lap);
-    console.log(driver2, driver2Lap);
-
     if (driver1 && driver1Lap) {
-      console.log("inside 1st if");
       setDriver1(driver1);
       setDriver1Lap(driver1Lap);
     }
 
     if (mode === "comparison-mode" && driver2 && driver2Lap) {
-      console.log("inside 2nd if");
       setDriver2(driver2);
       setDriver2Lap(driver2Lap);
     }
@@ -212,8 +207,6 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
             isDisabled={!selectedDriver1}
             onChange={(value) => {
               const correctedValue = value === null ? "" : String(value);
-              console.log(correctedValue);
-
               setSelectedDriver1Lap(correctedValue); // "Key" is type of string | number
             }}
           >
