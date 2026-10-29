@@ -11,23 +11,23 @@ type ContextType = {
   year: number;
   setYear: (value: number) => void;
 
-  round: string | undefined;
+  round: string;
   setRound: (value: string) => void;
 
-  session: string | undefined;
+  session: string;
   setSession: (value: string) => void;
 
   driver1: string;
   setDriver1: (value: string) => void;
 
-  driver1Lap: number | undefined;
-  setDriver1Lap: (value: number) => void;
+  driver1Lap: string;
+  setDriver1Lap: (value: string) => void;
 
   driver2?: string;
   setDriver2: (value: string) => void;
 
-  driver2Lap?: number | undefined;
-  setDriver2Lap?: (value: number) => void;
+  driver2Lap: string;
+  setDriver2Lap: (value: string) => void;
 
   resetValues: () => void;
 };
@@ -37,12 +37,12 @@ const DetailsContext = createContext<ContextType | null>(null);
 export default function DetailsProvider({ children }: { children: ReactNode }) {
   const [mode, _setMode] = useState<ModeType>("individual-mode");
   const [year, _setYear] = useState<number>(2018);
-  const [round, _setRound] = useState<string | undefined>();
-  const [session, _setSession] = useState<string | undefined>();
+  const [round, _setRound] = useState<string>("");
+  const [session, _setSession] = useState<string>("");
   const [driver1, _setDriver1] = useState<string>("");
-  const [driver2Lap, _setDriver2Lap] = useState<number | undefined>();
+  const [driver1Lap, _setDriver1Lap] = useState<string>("");
   const [driver2, _setDriver2] = useState<string>("");
-  const [driver1Lap, _setDriver1Lap] = useState<number | undefined>();
+  const [driver2Lap, _setDriver2Lap] = useState<string>("");
 
   const setMode = (value: ModeType) => {
     _setMode(value);
@@ -68,18 +68,18 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     _setDriver2(value);
   };
 
-  const setDriver1Lap = (value: number) => {
+  const setDriver1Lap = (value: string) => {
     _setDriver1Lap(value);
   };
 
-  const setDriver2Lap = (value: number) => {
+  const setDriver2Lap = (value: string) => {
     _setDriver2Lap(value);
   };
 
   const resetValues = () => {
     _setYear(2018);
-    _setRound(undefined);
-    _setSession(undefined);
+    _setRound("");
+    _setSession("");
   };
 
   const details = {
