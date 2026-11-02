@@ -29,8 +29,10 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     session,
     mode,
     setDriver1,
+    setDriver1Details,
     setDriver1Lap,
     setDriver2,
+    setDriver2Details,
     setDriver2Lap,
     setDriver1LapDetails,
     setDriver2LapDetails,
@@ -56,7 +58,7 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     setLoading(true);
     if (year && round && session) {
       const params = {
-        year: `${year}`,
+        year: year,
         round: round,
         session: session,
       };
@@ -68,6 +70,7 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
         .then((json) => {
           setLoading(false);
           setDriverOptions(json.data);
+          console.log(json.data);
         })
         .catch((error) => console.error(error));
     } else {
@@ -113,6 +116,12 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
       setDriver1(driver1);
       setDriver1Lap(driver1Lap);
 
+      const d1Details = driverOptions.filter(
+        (driver) => driver.DriverNumber === driver1,
+      );
+      const { Laps, ...d1LapRemoved } = d1Details[0];
+      setDriver1Details(d1LapRemoved);
+
       const d1LapDetails = driver1LapOptions.filter(
         (lap) => lap.LapNumber.toString() === driver1Lap,
       );
@@ -122,6 +131,12 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     if (mode === "comparison-mode" && driver2 && driver2Lap) {
       setDriver2(driver2);
       setDriver2Lap(driver2Lap);
+
+      const d2Details = driverOptions.filter(
+        (driver) => driver.DriverNumber === driver2,
+      );
+      const { Laps, ...d2LapRemoved } = d2Details[0];
+      setDriver2Details(d2LapRemoved);
 
       const d2LapDetails = driver2LapOptions.filter(
         (lap) => lap.LapNumber.toString() === driver2Lap,

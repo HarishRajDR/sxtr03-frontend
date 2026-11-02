@@ -72,7 +72,7 @@ function RaceSelector({
           const sessionData = formData.get("session")?.toString();
 
           if (yearData && roundData && sessionData) {
-            setYear(Number(yearData));
+            setYear(yearData);
             setRound(roundData);
             setSession(sessionData);
           }
