@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, useContext, useState } from "react";
+import type { Lap } from "@/lib/types";
 
 export type ModeType = "individual-mode" | "comparison-mode";
 
@@ -29,6 +30,12 @@ type ContextType = {
   driver2Lap: string;
   setDriver2Lap: (value: string) => void;
 
+  driver1LapDetails: Lap | null;
+  setDriver1LapDetails: (value: Lap) => void;
+
+  driver2LapDetails: Lap | null;
+  setDriver2LapDetails: (value: Lap) => void;
+
   resetValues: () => void;
 };
 
@@ -43,6 +50,9 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
   const [driver1Lap, _setDriver1Lap] = useState<string>("");
   const [driver2, _setDriver2] = useState<string>("");
   const [driver2Lap, _setDriver2Lap] = useState<string>("");
+
+  const [driver1LapDetails, _setDriver1LapDetails] = useState<Lap | null>(null);
+  const [driver2LapDetails, _setDriver2LapDetails] = useState<Lap | null>(null);
 
   const setMode = (value: ModeType) => {
     _setMode(value);
@@ -76,6 +86,14 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     _setDriver2Lap(value);
   };
 
+  const setDriver1LapDetails = (value: Lap) => {
+    _setDriver1LapDetails(value);
+  };
+
+  const setDriver2LapDetails = (value: Lap) => {
+    _setDriver2LapDetails(value);
+  };
+
   const resetValues = () => {
     _setYear(2018);
     _setRound("");
@@ -99,6 +117,10 @@ export default function DetailsProvider({ children }: { children: ReactNode }) {
     setDriver2,
     driver2Lap,
     setDriver2Lap,
+    driver1LapDetails,
+    setDriver1LapDetails,
+    driver2LapDetails,
+    setDriver2LapDetails,
     resetValues,
   };
 
