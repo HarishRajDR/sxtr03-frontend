@@ -3,11 +3,17 @@
 import { ChevronsRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ViewTransition } from "react";
+import { useEffect, ViewTransition } from "react";
+import { useDetails } from "@/components/DetailsProvider";
 import { Button } from "@/components/ui/Button";
 
 export default function Home() {
   const router = useRouter();
+  const { resetValues } = useDetails();
+
+  useEffect(() => {
+    resetValues();
+  }, [resetValues]);
 
   return (
     <main className="grid min-h-[calc(100svh-56px)] lg:grid-cols-2">
