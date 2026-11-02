@@ -20,7 +20,7 @@ const button = tv({
   base: "relative inline-flex items-center justify-center gap-2 flex-shrink-0 border border-white/10 h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-sans font-medium text-sm text-center transition rounded-xl cursor-pointer [-webkit-tap-highlight-color:transparent] data-[pressed]:scale-98",
   variants: {
     variant: {
-      primary: "bg-lime-500 hover:bg-lime-600 text-background",
+      primary: "bg-yellow-500 hover:bg-yellow-600 text-background",
       secondary:
         "border-black/10 bg-neutral-900 hover:bg-neutral-800 text-neutral-100",
       destructive:

@@ -37,7 +37,7 @@ export const itemStyles = tv({
     isSelected: {
       false:
         "text-neutral-300 hover:bg-neutral-800 pressed:bg-neutral-800 -outline-offset-2",
-      true: "bg-lime-600 text-white forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] [&:has(+[data-selected])]:rounded-b-none [&+[data-selected]]:rounded-t-none -outline-offset-4 outline-white forced-colors:outline-[HighlightText]",
+      true: "bg-yellow-600 text-white forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] [&:has(+[data-selected])]:rounded-b-none [&+[data-selected]]:rounded-t-none -outline-offset-4 outline-white forced-colors:outline-[HighlightText]",
     },
     isDisabled: {
       true: "text-neutral-600 forced-colors:text-[GrayText]",
@@ -72,7 +72,7 @@ export const dropdownItemStyles = tv({
       true: "bg-neutral-800",
     },
     isFocused: {
-      true: "bg-lime-600 text-black font-bold forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+      true: "bg-yellow-600 text-black font-bold forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
     },
   },
   compoundVariants: [

@@ -37,7 +37,7 @@ export default function Setup() {
             <Separator
               className={twMerge(
                 "flex-1",
-                currentStep >= 2 ? "bg-lime-500" : "",
+                currentStep >= 2 ? "bg-yellow-500" : "",
               )}
             />
             <StepperIndicators
@@ -49,7 +49,7 @@ export default function Setup() {
             <Separator
               className={twMerge(
                 "flex-1",
-                currentStep >= 3 ? "bg-lime-500" : "",
+                currentStep >= 3 ? "bg-yellow-500" : "",
               )}
             />
             <StepperIndicators

@@ -37,14 +37,14 @@ export const StepperIndicators = (props: StepperIndicatorProps) => {
       className={twMerge(
         "flex w-64 h-14 gap-2 flex-1",
         props.currentStep === props.id && "bg-neutral-900",
-        props.currentStep > props.id && "bg-lime-500/20",
-        props.currentStep < props.id && "text-lime-500/20",
+        props.currentStep > props.id && "bg-yellow-500/20",
+        props.currentStep < props.id && "text-yellow-500/20",
       )}
       variant="quiet"
       isDisabled={props.disabled}
     >
       {props.currentStep > props.id ? (
-        <CircleCheck size={12} className="text-lime-500" />
+        <CircleCheck size={12} className="text-yellow-500" />
       ) : (
         <CircleDashed size={12} />
       )}
@@ -52,7 +52,7 @@ export const StepperIndicators = (props: StepperIndicatorProps) => {
         <p
           className={twMerge(
             props.currentStep === props.id && "text-white",
-            props.currentStep > props.id && "text-lime-500",
+            props.currentStep > props.id && "text-yellow-500",
           )}
         >
           {props.name}
