@@ -35,7 +35,7 @@ type ContextType = {
 const DetailsContext = createContext<ContextType | null>(null);
 
 export default function DetailsProvider({ children }: { children: ReactNode }) {
-  const [mode, _setMode] = useState<ModeType>("individual-mode");
+  const [mode, _setMode] = useState<ModeType>("comparison-mode");
   const [year, _setYear] = useState<number>(2018);
   const [round, _setRound] = useState<string>("");
   const [session, _setSession] = useState<string>("");

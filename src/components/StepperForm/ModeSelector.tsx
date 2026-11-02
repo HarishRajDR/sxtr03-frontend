@@ -28,23 +28,12 @@ function ModeSelector({
       <RadioGroup
         description="Select a mode to explore telemetry for a single driver or compare two drivers side by side."
         className="w-full flex-col"
-        defaultValue={"individual-mode"}
+        defaultValue={"comparison-mode"}
         value={mode}
         onChange={onChangeHandler}
         isRequired
         orientation={"vertical"}
       >
-        <Radio
-          value="individual-mode"
-          className="flex-1 cursor-pointer bg-neutral-900 p-4 rounded-2xl"
-        >
-          <div>
-            <p>{"Individual Mode"}</p>
-            <p className="text-xs text-neutral-500">
-              {"Explore telemetry data for one driver."}
-            </p>
-          </div>
-        </Radio>
         <Radio
           value="comparison-mode"
           className="flex-1 cursor-pointer bg-neutral-900 p-4 rounded-2xl"
@@ -53,6 +42,17 @@ function ModeSelector({
             <p>{"Comparison Mode"}</p>
             <p className="text-xs text-neutral-500">
               {"Compare telemetry data for two drivers from the same session."}
+            </p>
+          </div>
+        </Radio>
+        <Radio
+          value="individual-mode"
+          className="flex-1 cursor-pointer bg-neutral-900 p-4 rounded-2xl"
+        >
+          <div>
+            <p>{"Individual Mode"}</p>
+            <p className="text-xs text-neutral-500">
+              {"Explore telemetry data for one driver."}
             </p>
           </div>
         </Radio>
