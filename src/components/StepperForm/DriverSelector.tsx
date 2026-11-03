@@ -29,13 +29,9 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     session,
     mode,
     setDriver1,
-    setDriver1Details,
     setDriver1Lap,
     setDriver2,
-    setDriver2Details,
     setDriver2Lap,
-    setDriver1LapDetails,
-    setDriver2LapDetails,
   } = useDetails();
 
   const [loading, setLoading] = useState(true);
@@ -115,33 +111,11 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     if (driver1 && driver1Lap) {
       setDriver1(driver1);
       setDriver1Lap(driver1Lap);
-
-      const d1Details = driverOptions.filter(
-        (driver) => driver.DriverNumber === driver1,
-      );
-      const { Laps, ...d1LapRemoved } = d1Details[0];
-      setDriver1Details(d1LapRemoved);
-
-      const d1LapDetails = driver1LapOptions.filter(
-        (lap) => lap.LapNumber.toString() === driver1Lap,
-      );
-      setDriver1LapDetails(d1LapDetails[0]); // The filter will always return only 1 item
     }
 
     if (mode === "comparison-mode" && driver2 && driver2Lap) {
       setDriver2(driver2);
       setDriver2Lap(driver2Lap);
-
-      const d2Details = driverOptions.filter(
-        (driver) => driver.DriverNumber === driver2,
-      );
-      const { Laps, ...d2LapRemoved } = d2Details[0];
-      setDriver2Details(d2LapRemoved);
-
-      const d2LapDetails = driver2LapOptions.filter(
-        (lap) => lap.LapNumber.toString() === driver2Lap,
-      );
-      setDriver2LapDetails(d2LapDetails[0]); // The filter will always return only 1 item
     }
 
     setCurrentStep(4);
