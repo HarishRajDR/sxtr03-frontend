@@ -1,12 +1,13 @@
-"use client";
-
-import { useDetails } from "@/components/DetailsProvider";
+import { Suspense } from "react";
+import Loading from "@/components/Loading";
+import TelemetryContent from "./telemetry-content";
 
 function TelemetryPage() {
-  const details = useDetails();
-  console.log(details);
-
-  return <div>TelemetryPage</div>;
+  return (
+    <Suspense fallback={<Loading />}>
+      <TelemetryContent />
+    </Suspense>
+  );
 }
 
 export default TelemetryPage;

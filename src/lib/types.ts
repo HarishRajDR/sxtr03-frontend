@@ -31,6 +31,7 @@ export type Session =
 
 export type Drivers = {
   DriverNumber: string;
+  DriverId: string;
   FullName: string;
   TeamName: string;
   TeamColor: string;

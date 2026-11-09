@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Drivers, Lap } from "@/lib/types";
 import { useDetails } from "../DetailsProvider";
+import Loading from "../Loading";
 import { Button } from "../ui/Button";
 import { Form } from "../ui/Form";
 import { Select, SelectItem } from "../ui/Select";
@@ -66,7 +67,6 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
         .then((json) => {
           setLoading(false);
           setDriverOptions(json.data);
-          console.log(json.data);
         })
         .catch((error) => console.error(error));
     } else {
@@ -108,18 +108,36 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
     const driver2 = formData.get("driver2")?.toString();
     const driver2Lap = formData.get("driver2Lap")?.toString();
 
+    var params: Record<string, string>;
+
+    params = {
+      year: `${year}`,
+      round: round,
+      session: session,
+    };
+
     if (driver1 && driver1Lap) {
       setDriver1(driver1);
       setDriver1Lap(driver1Lap);
+
+      params = {
+        ...params,
+        driver1: driver1,
+        driver1Lap: driver1Lap,
+      };
     }
 
     if (mode === "comparison-mode" && driver2 && driver2Lap) {
       setDriver2(driver2);
       setDriver2Lap(driver2Lap);
+
+      params = { ...params, driver2: driver2, driver2Lap: driver2Lap };
     }
 
+    const query = new URLSearchParams(params).toString();
+
     setCurrentStep(4);
-    router.push("/telemetry");
+    router.push(`/telemetry?${query}`);
   };
 
   const getDisabled = () => {
@@ -141,7 +159,7 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
         id="step-3"
         className="w-full h-full shrink-0 flex items-center justify-center snap-start px-3.5"
       >
-        Loading...
+        <Loading />
       </div>
     );
   }
