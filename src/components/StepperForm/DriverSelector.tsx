@@ -114,6 +114,7 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
       year: `${year}`,
       round: round,
       session: session,
+      mode: mode,
     };
 
     if (driver1 && driver1Lap) {
