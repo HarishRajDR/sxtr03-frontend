@@ -30,7 +30,6 @@ export const DriverDetailsTile = ({
         setDriverDemonym(
           parsedResponse.MRData.DriverTable.Drivers[0].nationality,
         );
-        console.log(parsedResponse.MRData.DriverTable.Drivers[0].nationality);
       } catch (error) {
         console.error(error);
       }

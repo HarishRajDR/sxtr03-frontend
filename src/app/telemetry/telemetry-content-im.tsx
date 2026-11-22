@@ -13,6 +13,7 @@ import type {
   LapDetails,
   TelemetryData,
 } from "@/lib/types";
+import TelemetryChart from "./telemetry-chart";
 import { LapTime, TyreCompound } from "./telemetry-common";
 
 const API_URL = process.env.NEXT_PUBLIC_SXTR03_BACKEND_API_URL;
@@ -70,7 +71,13 @@ function TelemetryContentIM() {
     );
   }
 
-  if (eventDetails && telemetryData && driver1Details && driver1LapDetails) {
+  if (
+    eventDetails &&
+    telemetryData &&
+    driver1Details &&
+    driver1LapDetails &&
+    cornerData
+  ) {
     return (
       <section className="w-full flex flex-col items-center justify-center px-3.5 mt-3.5">
         <div className="w-full flex flex-col max-w-270 gap-4">
@@ -93,6 +100,7 @@ function TelemetryContentIM() {
             />
           </article>
         </div>
+        <TelemetryChart cornerData={cornerData} telemetryData={telemetryData} />
       </section>
     );
   }
@@ -125,7 +133,6 @@ const DriverDetailsTileIM = ({
         setDriverDemonym(
           parsedResponse.MRData.DriverTable.Drivers[0].nationality,
         );
-        console.log(parsedResponse.MRData.DriverTable.Drivers[0].nationality);
       } catch (error) {
         console.error(error);
       }

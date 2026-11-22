@@ -13,6 +13,7 @@ import type {
   LapDetails,
   TelemetryData,
 } from "@/lib/types";
+import TelemetryChart from "./telemetry-chart";
 import { DriverDetailsTile } from "./telemetry-common";
 
 const API_URL = process.env.NEXT_PUBLIC_SXTR03_BACKEND_API_URL;
@@ -85,7 +86,8 @@ function TelemetryContentCM() {
     driver1Details &&
     driver1LapDetails &&
     driver2Details &&
-    driver2LapDetails
+    driver2LapDetails &&
+    cornerData
   ) {
     return (
       <section className="w-full flex flex-col items-center justify-center px-3.5 mt-3.5">
@@ -126,6 +128,7 @@ function TelemetryContentCM() {
             />
           </article>
         </div>
+        <TelemetryChart cornerData={cornerData} telemetryData={telemetryData} />
       </section>
     );
   }
