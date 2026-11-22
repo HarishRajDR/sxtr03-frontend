@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
+@import "flag-icons/css/flag-icons.min.css";
 
 :root {
   --background: #090b0c;
@@ -13,6 +14,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --font-watch: var(--font-pp-watch);
 }
 
 body {

@@ -3,7 +3,6 @@
 import { X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/Button";
 import { Separator } from "@/components/ui/Separator";
@@ -14,10 +13,11 @@ import type {
   LapDetails,
   TelemetryData,
 } from "@/lib/types";
+import { DriverDetailsTile } from "./telemetry-common";
 
 const API_URL = process.env.NEXT_PUBLIC_SXTR03_BACKEND_API_URL;
 
-function TelemetryContent() {
+function TelemetryContentCM() {
   const [cornerData, setCornerData] = useState<CornerData[] | null>(null);
   const [eventDetails, setEventDetails] = useState<EventDetails | null>(null);
   const [telemetryData, setTelemetryData] = useState<TelemetryData[] | null>(
@@ -43,7 +43,7 @@ function TelemetryContent() {
   const params = useSearchParams();
   const query = params.toString();
   const session = params.get("session");
-  const mode = params.get("mode") || "comparision-mode";
+  const year = params.get("year");
 
   useEffect(() => {
     const fetchTelemetry = async () => {
@@ -80,7 +80,6 @@ function TelemetryContent() {
   }
 
   if (
-    mode === "comparison-mode" &&
     eventDetails &&
     telemetryData &&
     driver1Details &&
@@ -93,7 +92,7 @@ function TelemetryContent() {
         <div className="w-full flex flex-col max-w-270 gap-4">
           <div className="flex w-full justify-between items-center">
             <div className="flex flex-col">
-              <h1 className="font-bold">{`${eventDetails.EventName}, ${session}`}</h1>
+              <h1 className="font-bold">{`${year} ${eventDetails.EventName}, ${session}`}</h1>
               <p className="text-yellow-500 text-xs">{`${eventDetails.Location}, ${eventDetails.Country}`}</p>
             </div>
 
@@ -108,6 +107,7 @@ function TelemetryContent() {
               DriverDetails={driver1Details}
               LapDetails={driver1LapDetails}
               driver="1"
+              delta={driver1LapDetails.LapTime - driver2LapDetails.LapTime}
             />
 
             <div className="flex md:flex-col items-center gap-2 not-md:w-full">
@@ -122,6 +122,7 @@ function TelemetryContent() {
               DriverDetails={driver2Details}
               LapDetails={driver2LapDetails}
               driver="2"
+              delta={driver2LapDetails.LapTime - driver1LapDetails.LapTime}
             />
           </article>
         </div>
@@ -136,47 +137,4 @@ function TelemetryContent() {
   );
 }
 
-const DriverDetailsTile = ({
-  DriverDetails,
-  LapDetails,
-  driver,
-}: {
-  DriverDetails: DriverDetails;
-  LapDetails: LapDetails;
-  driver: "1" | "2";
-}) => {
-  const d1 = driver === "1";
-
-  const lapTimeFormatter = (time: number) => {
-    if (time === null || !Number.isFinite(time)) {
-      return "--:--.---";
-    }
-
-    const minutes = Math.floor(time / 60);
-    const remainingSeconds = time % 60;
-
-    return `${minutes}:${remainingSeconds.toFixed(3).padStart(6, "0")}`;
-  };
-
-  return (
-    <div
-      className={twMerge(
-        "flex flex-col items-center text-center flex-1 gap-2",
-        d1 ? "md:text-right md:items-end" : "md:text-left md:items-start",
-      )}
-    >
-      <div>
-        <h2 className="font-black text-2xl">{DriverDetails.FullName}</h2>
-        <p className="text-yellow-500 text-xs">{DriverDetails.TeamName}</p>
-      </div>
-
-      <div className="bg-white w-fit px-5 py-3 rounded-full">
-        <p className="font-black text-black text-3xl">
-          {lapTimeFormatter(LapDetails.LapTime)}
-        </p>
-      </div>
-    </div>
-  );
-};
-
-export default TelemetryContent;
+export default TelemetryContentCM;

@@ -1,12 +1,17 @@
-import { Suspense } from "react";
-import Loading from "@/components/Loading";
-import TelemetryContent from "./telemetry-content";
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import TelemetryContentCM from "./telemetry-content-cm";
+import TelemetryContentIM from "./telemetry-content-im";
 
 function TelemetryPage() {
-  return (
-    <Suspense fallback={<Loading />}>
-      <TelemetryContent />
-    </Suspense>
+  const params = useSearchParams();
+  const mode = params.get("mode") || "comparison-mode";
+
+  return mode === "comparison-mode" ? (
+    <TelemetryContentCM />
+  ) : (
+    <TelemetryContentIM />
   );
 }
 

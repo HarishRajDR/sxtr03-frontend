@@ -242,7 +242,7 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
           </Select>
         </div>
 
-        {/* Select Driver #2. Enabled only when in comparision-mode */}
+        {/* Select Driver #2. Enabled only when in comparison-mode */}
         {mode === "comparison-mode" && (
           <>
             <Separator />
