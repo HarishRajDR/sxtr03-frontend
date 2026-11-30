@@ -1,4 +1,4 @@
-import { Circle, CircleDashed } from "lucide-react";
+import { Circle } from "lucide-react";
 import {
   createHorizontalChart,
   type TooltipContentProps,
@@ -8,6 +8,7 @@ import {
   YAxis as unTypedYAxis,
 } from "recharts";
 import type { TelemetryData } from "@/lib/types";
+import type { AdditionalTooltipProps } from "./chart-types";
 
 const TypedCharts = createHorizontalChart<TelemetryData, string, number>()({
   unTypedXAxis,
@@ -15,11 +16,6 @@ const TypedCharts = createHorizontalChart<TelemetryData, string, number>()({
   unTypedLine,
   unTypedTooltip,
 });
-
-type AdditionalTooltipProps = {
-  driver1Abbreviation: string;
-  driver2Abbreviation: string;
-};
 
 export const CustomTooltipContent = ({
   payload,
