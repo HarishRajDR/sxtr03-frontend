@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/charts/chart";
 import type {
   AxisDomain,
+  ChartProps,
   ZoomAndHighlightState,
 } from "@/components/ui/charts/chart-types";
 import type { CornerData, TelemetryData } from "@/lib/types";
@@ -85,6 +86,43 @@ function TelemetryChart({
   const [zoomGraph, setZoomGraph] =
     useState<ZoomAndHighlightState>(initialState);
 
+  const zoomOut = useCallback(() => {
+    setZoomGraph(initialState);
+  }, []);
+
+  const isZoomed =
+    zoomGraph.left !== "dataMin" || zoomGraph.right !== "dataMax";
+
+  return (
+    <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
+      <div className="w-full flex justify-end mb-3">
+        <Button
+          type="button"
+          onClick={zoomOut}
+          isDisabled={!isZoomed}
+          variant="quiet"
+        >
+          <ZoomOut size={16} strokeWidth={3} />
+        </Button>
+      </div>
+      <Chart
+        telemetryData={telemetryData}
+        driver1Abbreviation={driver1Abbreviation}
+        driver2Abbreviation={driver2Abbreviation}
+        zoomGraph={zoomGraph}
+        setZoomGraph={setZoomGraph}
+      />
+    </article>
+  );
+}
+
+const Chart = ({
+  telemetryData,
+  driver1Abbreviation,
+  driver2Abbreviation,
+  zoomGraph,
+  setZoomGraph,
+}: ChartProps) => {
   const maxDistance = Math.max(
     ...telemetryData.map((p) => p.d1Distance || 0),
     ...telemetryData.map((p) => p.d2Distance || 0),
@@ -127,8 +165,6 @@ function TelemetryChart({
   const cartesianGridStroke = "#18181b";
 
   // Zoom and Highlight Stuff
-  // Zoom and Highlight
-
   const zoom = useCallback(() => {
     setZoomGraph((prev) => {
       let { refAreaLeft, refAreaRight } = prev;
@@ -149,7 +185,7 @@ function TelemetryChart({
         [refAreaLeft, refAreaRight] = [refAreaRight, refAreaLeft];
       }
 
-      const [bottom, top] = getYDomain(
+      const [top, bottom] = getYDomain(
         telemetryData,
         Number(refAreaLeft),
         Number(refAreaRight),
@@ -166,146 +202,134 @@ function TelemetryChart({
         animation: true,
       };
     });
-  }, [telemetryData]);
+  }, [telemetryData, setZoomGraph]);
 
-  const zoomOut = useCallback(() => {
-    setZoomGraph(initialState);
-  }, []);
+  const handleMouseDown = useCallback(
+    (event: MouseHandlerDataParam) => {
+      if (event.activeLabel == null) return;
 
-  const handleMouseDown = useCallback((event: MouseHandlerDataParam) => {
-    if (event.activeLabel == null) return;
-
-    setZoomGraph((prev) => ({
-      ...prev,
-      refAreaLeft: Number(event.activeLabel),
-      refAreaRight: undefined,
-    }));
-  }, []);
-
-  const handleMouseMove = useCallback((event: MouseHandlerDataParam) => {
-    if (event.activeLabel == null) return;
-
-    setZoomGraph((prev) => {
-      if (prev.refAreaLeft === undefined) return prev;
-
-      return {
+      setZoomGraph((prev) => ({
         ...prev,
-        refAreaRight: Number(event.activeLabel),
-      };
-    });
-  }, []);
+        refAreaLeft: Number(event.activeLabel),
+        refAreaRight: undefined,
+      }));
+    },
+    [setZoomGraph],
+  );
+
+  const handleMouseMove = useCallback(
+    (event: MouseHandlerDataParam) => {
+      if (event.activeLabel == null) return;
+
+      setZoomGraph((prev) => {
+        if (prev.refAreaLeft === undefined) return prev;
+
+        return {
+          ...prev,
+          refAreaRight: Number(event.activeLabel),
+        };
+      });
+    },
+    [setZoomGraph],
+  );
 
   const { left, right, top, bottom, refAreaLeft, refAreaRight } = zoomGraph;
 
   const isZoomed = left !== "dataMin" || right !== "dataMax";
 
   return (
-    <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
-      <div className="w-full flex justify-end mb-3">
-        <Button
-          type="button"
-          onClick={zoomOut}
-          isDisabled={!isZoomed}
-          variant="quiet"
-        >
-          <ZoomOut size={16} strokeWidth={3} />
-        </Button>
-      </div>
-      <ResponsiveContainer height={200}>
-        {/* Speed */}
-        <LineChart
-          data={telemetryData}
-          responsive
-          margin={margin}
-          cursor={cursor}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={zoom}
-        >
-          <Line
-            dataKey={"d1Speed"}
-            dot={false}
-            type={"basis"}
-            activeDot={{
-              ...dotConfiguration,
-              stroke: colors.Speed,
-              fill: colors.Speed,
-            }}
-            stroke={colors.Speed}
-            strokeWidth={strokeConfiguration.width}
-            animationEasing={animationConfiguration.easing}
-            animationDuration={isZoomed ? 500 : animationConfiguration.duration}
-            unit={"Km/h"}
-          />
-          <Line
-            dataKey={"d2Speed"}
-            dot={false}
-            type={"basis"}
-            activeDot={{
-              ...dotConfiguration,
-              stroke: colors.Speed,
-              fill: "#18181b",
-            }}
-            stroke={colors.Speed}
-            strokeWidth={strokeConfiguration.width}
-            strokeDasharray={strokeConfiguration.dasharray}
-            animationEasing={animationConfiguration.easing}
-            animationDuration={isZoomed ? 500 : animationConfiguration.duration}
-          />
-          <CartesianGrid stroke={cartesianGridStroke} />
-          <XAxis
-            stroke={axisStroke}
-            dataKey={"d1Distance"}
-            type="number"
-            ticks={isZoomed ? undefined : ticks}
-            axisLine={false}
-            tickLine={false}
-            fontFamily={axisFontFamily}
-            domain={isZoomed ? [left, right] : undefined}
-            allowDataOverflow={isZoomed}
-          />
-          <YAxis
-            stroke={axisStroke}
-            dataKey={"Speed"}
-            type="number"
-            ticks={isZoomed ? undefined : [0, 50, 100, 150, 200, 250, 300, 350]}
-            axisLine={false}
-            tickLine={false}
-            fontFamily={axisFontFamily}
-            domain={isZoomed ? [top, bottom] : undefined}
-            allowDataOverflow={isZoomed}
-          />
-          <Tooltip
-            content={(props) => (
-              <CustomTooltipContent
-                {...props}
-                driver1Abbreviation={driver1Abbreviation}
-                driver2Abbreviation={driver2Abbreviation || ""}
-              />
-            )}
-            cursor={{
-              stroke: `${colors.Speed}73`,
-              strokeWidth: 1,
-              strokeDasharray: "4 4",
-            }}
-          />
-
-          {/* Highlight selected region */}
-
-          {refAreaLeft !== undefined && refAreaRight !== undefined ? (
-            <ReferenceArea
-              x1={refAreaLeft}
-              x2={refAreaRight}
-              strokeOpacity={0.3}
-              stroke={colors.Speed}
-              fill={colors.Speed}
-              fillOpacity={0.15}
+    <ResponsiveContainer height={200}>
+      <LineChart
+        data={telemetryData}
+        responsive
+        margin={margin}
+        cursor={cursor}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={zoom}
+      >
+        <Line
+          dataKey={"d1Speed"}
+          dot={false}
+          type={"basis"}
+          activeDot={{
+            ...dotConfiguration,
+            stroke: colors.Speed,
+            fill: colors.Speed,
+          }}
+          stroke={colors.Speed}
+          strokeWidth={strokeConfiguration.width}
+          animationEasing={animationConfiguration.easing}
+          animationDuration={isZoomed ? 500 : animationConfiguration.duration}
+          unit={"Km/h"}
+        />
+        <Line
+          dataKey={"d2Speed"}
+          dot={false}
+          type={"basis"}
+          activeDot={{
+            ...dotConfiguration,
+            stroke: colors.Speed,
+            fill: "#18181b",
+          }}
+          stroke={colors.Speed}
+          strokeWidth={strokeConfiguration.width}
+          strokeDasharray={strokeConfiguration.dasharray}
+          animationEasing={animationConfiguration.easing}
+          animationDuration={isZoomed ? 500 : animationConfiguration.duration}
+        />
+        <CartesianGrid stroke={cartesianGridStroke} />
+        <XAxis
+          stroke={axisStroke}
+          dataKey={"d1Distance"}
+          type="number"
+          ticks={isZoomed ? undefined : ticks}
+          axisLine={false}
+          tickLine={false}
+          fontFamily={axisFontFamily}
+          domain={isZoomed ? [left, right] : undefined}
+          allowDataOverflow={isZoomed}
+        />
+        <YAxis
+          stroke={axisStroke}
+          type="number"
+          ticks={isZoomed ? undefined : [0, 50, 100, 150, 200, 250, 300, 350]}
+          axisLine={false}
+          tickLine={false}
+          fontFamily={axisFontFamily}
+          domain={isZoomed ? [top, bottom] : undefined}
+          allowDataOverflow={isZoomed}
+        />
+        <Tooltip
+          content={(props) => (
+            <CustomTooltipContent
+              {...props}
+              driver1Abbreviation={driver1Abbreviation}
+              driver2Abbreviation={driver2Abbreviation || ""}
             />
-          ) : null}
-        </LineChart>
-      </ResponsiveContainer>
-    </article>
+          )}
+          cursor={{
+            stroke: `${colors.Speed}73`,
+            strokeWidth: 1,
+            strokeDasharray: "4 4",
+          }}
+        />
+
+        {/* Highlight selected region */}
+
+        {refAreaLeft !== undefined && refAreaRight !== undefined ? (
+          <ReferenceArea
+            x1={refAreaLeft}
+            x2={refAreaRight}
+            strokeOpacity={0.3}
+            stroke={colors.Speed}
+            fill={colors.Speed}
+            fillOpacity={0.15}
+          />
+        ) : null}
+      </LineChart>
+    </ResponsiveContainer>
   );
-}
+};
 
 export default TelemetryChart;
