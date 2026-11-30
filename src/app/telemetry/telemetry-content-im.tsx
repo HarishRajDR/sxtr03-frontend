@@ -79,7 +79,7 @@ function TelemetryContentIM() {
     cornerData
   ) {
     return (
-      <section className="w-full flex flex-col items-center justify-center px-3.5 mt-3.5">
+      <section className="w-full flex flex-col items-center justify-center px-3.5 mt-3.5 gap-2">
         <div className="w-full flex flex-col max-w-270 gap-4">
           <div className="flex w-full justify-between items-center">
             <div className="flex flex-col">
@@ -100,7 +100,11 @@ function TelemetryContentIM() {
             />
           </article>
         </div>
-        <TelemetryChart cornerData={cornerData} telemetryData={telemetryData} />
+        <TelemetryChart
+          cornerData={cornerData}
+          telemetryData={telemetryData}
+          driver1Abbreviation={driver1LapDetails.Driver}
+        />
       </section>
     );
   }

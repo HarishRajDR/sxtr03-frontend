@@ -55,7 +55,7 @@ export const DriverDetailsTile = ({
         d1 ? "md:text-right md:items-end" : "md:text-left md:items-start",
       )}
     >
-      <div>
+      <div className="flex flex-col gap-1">
         <h2 className="font-black text-4xl">{DriverDetails.FullName}</h2>
         <div
           className={twMerge(
