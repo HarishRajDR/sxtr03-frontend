@@ -43,7 +43,7 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <div className="flex justify-between">
+        <footer className="flex justify-between">
           <p className="text-xs text-neutral-500">
             {"Powered by "}
             <a
@@ -66,7 +66,7 @@ export default function Home() {
               {"Harish Raj D R"}
             </a>
           </p>
-        </div>
+        </footer>
       </div>
       <ViewTransition name="gradient" share={"expand"} default="none">
         <div className="relative hidden min-h-[calc(100svh-56px)] lg:block border-l border-l-zinc-900">
