@@ -1,7 +1,8 @@
 "use client";
 
-import { ZoomOut } from "lucide-react";
+import { SlidersHorizontal, ZoomOut } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
+import { DialogTrigger } from "react-aria-components";
 import {
   CartesianGrid,
   type CurveType,
@@ -25,6 +26,8 @@ import type {
   ChartProps,
   ZoomAndHighlightState,
 } from "@/components/ui/charts/chart-types";
+import { Popover } from "@/components/ui/Popover";
+import { Switch } from "@/components/ui/Switch";
 import type { CornerData, TelemetryData } from "@/lib/types";
 
 type TelemetryChartProps = {
@@ -38,6 +41,15 @@ type animationConfiguration = {
   easing: EasingInput;
   duration: number;
 };
+
+// Params
+const TELEMETRY_PARAMS: Array<ChartProps["dataKey"]> = [
+  "Speed",
+  "Throttle",
+  "Brake",
+  "nGear",
+  "DRS",
+];
 
 // Shared zoom state: ONLY the x-range and the drag highlight.
 // Every chart reads this, so zooming/highlighting on one syncs all of them.
@@ -100,58 +112,60 @@ function TelemetryChart({
   const isZoomed =
     zoomGraph.left !== "dataMin" || zoomGraph.right !== "dataMax";
 
+  const [show, setShow] = useState<Record<ChartProps["dataKey"], boolean>>({
+    Speed: true,
+    RPM: true,
+    Throttle: true,
+    Brake: true,
+    nGear: true,
+    DRS: true,
+  });
+
   return (
     <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
-      <div className="w-full flex justify-end mb-3">
+      <div className="w-full flex justify-end mb-3 gap-1">
         <Button
           type="button"
           onClick={zoomOut}
           isDisabled={!isZoomed}
-          variant="quiet"
+          variant="secondary"
         >
           <ZoomOut size={16} strokeWidth={3} />
         </Button>
+        <DialogTrigger>
+          <Button type="button" variant="secondary">
+            <SlidersHorizontal size={16} strokeWidth={3} />
+          </Button>
+          <Popover className="flex flex-col gap-2 p-4">
+            {TELEMETRY_PARAMS.map((item) => (
+              <Switch
+                key={item}
+                isSelected={show[item]}
+                onChange={(isSelected) => {
+                  setShow((prev) => ({ ...prev, [item]: isSelected }));
+                }}
+              >
+                {item}
+              </Switch>
+            ))}
+          </Popover>
+        </DialogTrigger>
       </div>
-      <Chart
-        dataKey="Speed"
-        telemetryData={telemetryData}
-        driver1Abbreviation={driver1Abbreviation}
-        driver2Abbreviation={driver2Abbreviation}
-        zoomGraph={zoomGraph}
-        setZoomGraph={setZoomGraph}
-      />
-      <Chart
-        dataKey="Throttle"
-        telemetryData={telemetryData}
-        driver1Abbreviation={driver1Abbreviation}
-        driver2Abbreviation={driver2Abbreviation}
-        zoomGraph={zoomGraph}
-        setZoomGraph={setZoomGraph}
-      />
-      <Chart
-        dataKey="Brake"
-        telemetryData={telemetryData}
-        driver1Abbreviation={driver1Abbreviation}
-        driver2Abbreviation={driver2Abbreviation}
-        zoomGraph={zoomGraph}
-        setZoomGraph={setZoomGraph}
-      />
-      <Chart
-        dataKey="nGear"
-        telemetryData={telemetryData}
-        driver1Abbreviation={driver1Abbreviation}
-        driver2Abbreviation={driver2Abbreviation}
-        zoomGraph={zoomGraph}
-        setZoomGraph={setZoomGraph}
-      />
-      <Chart
-        dataKey="DRS"
-        telemetryData={telemetryData}
-        driver1Abbreviation={driver1Abbreviation}
-        driver2Abbreviation={driver2Abbreviation}
-        zoomGraph={zoomGraph}
-        setZoomGraph={setZoomGraph}
-      />
+      {TELEMETRY_PARAMS.map((dataKey) => {
+        return (
+          show[dataKey] && (
+            <Chart
+              key={dataKey}
+              dataKey={dataKey}
+              telemetryData={telemetryData}
+              driver1Abbreviation={driver1Abbreviation}
+              driver2Abbreviation={driver2Abbreviation}
+              zoomGraph={zoomGraph}
+              setZoomGraph={setZoomGraph}
+            />
+          )
+        );
+      })}
     </article>
   );
 }
