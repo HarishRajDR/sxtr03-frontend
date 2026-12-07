@@ -52,10 +52,9 @@ const initialState: ZoomAndHighlightState = {
 
 // Channels with a natural scale never rescale when zooming.
 const FIXED_Y_DOMAINS: Partial<Record<string, AxisDomain>> = {
-  Throttle: [0, 100],
-  Brake: [0, 1],
-  nGear: [0, 8],
-  DRS: [0, 14],
+  Throttle: [-10, 110],
+  Brake: [-0.125, 1.125],
+  nGear: [-0.5, 8.5],
 };
 
 // Fit a y-domain to the values visible inside [from, to] for ONE channel.
@@ -87,7 +86,6 @@ function getYDomain(
 }
 
 function TelemetryChart({
-  cornerData,
   telemetryData,
   driver1Abbreviation,
   driver2Abbreviation,
@@ -177,10 +175,10 @@ const Chart = ({
   );
 
   const margin: Partial<Margin> = {
-    top: 25,
+    top: 0,
     right: 10,
-    bottom: 25,
-    left: 0,
+    bottom: 0,
+    left: 10,
   };
 
   const cursor = "crosshair";
@@ -307,9 +305,6 @@ const Chart = ({
       case "Speed":
         return "Km/h";
 
-      case "nGear":
-        return "";
-
       case "Throttle":
         return "%";
 
@@ -428,13 +423,16 @@ const Chart = ({
           tickFormatter={
             dataKey === "Brake"
               ? (value) => (value === 1 ? "ON" : "OFF")
-              : undefined
+              : dataKey === "nGear"
+                ? (value) => (value === 0 ? "N" : value)
+                : undefined
           }
           axisLine={false}
           tickLine={false}
           fontFamily={axisFontFamily}
           domain={yDomain}
           allowDataOverflow={yDomain !== undefined}
+          padding={{ bottom: 25, top: 25 }}
         />
         <Tooltip
           content={(props) => (

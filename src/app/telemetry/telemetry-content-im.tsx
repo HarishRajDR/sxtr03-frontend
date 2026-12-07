@@ -105,6 +105,31 @@ function TelemetryContentIM() {
           telemetryData={telemetryData}
           driver1Abbreviation={driver1LapDetails.Driver}
         />
+        <footer className="flex justify-between items-center w-full max-w-270 h-16">
+          <p className="text-xs text-neutral-500">
+            {"Powered by "}
+            <a
+              className="underline hover:text-white"
+              href="https://docs.fastf1.dev/"
+              target="_blank"
+              rel="noopener"
+            >
+              {"FastF1"}
+            </a>
+          </p>
+          <p className="text-xs text-yellow-500">{"SXTR//03"}</p>
+          <p className="text-xs text-neutral-500">
+            {"© 2026 "}
+            <a
+              className="underline hover:text-white"
+              href="https://harishraj.in/"
+              target="_blank"
+              rel="noopener"
+            >
+              {"Harish Raj D R"}
+            </a>
+          </p>
+        </footer>
       </section>
     );
   }
