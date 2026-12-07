@@ -11,10 +11,6 @@ export type ZoomAndHighlightState = {
   right: string | number;
   refAreaLeft: string | number | undefined;
   refAreaRight: string | number | undefined;
-  top: string | number;
-  bottom: string | number;
-  top2: string | number;
-  bottom2: string | number;
   animation: boolean;
 };
 
@@ -24,6 +20,14 @@ export type ChartProps = {
   driver2Abbreviation?: string;
   zoomGraph: ZoomAndHighlightState;
   setZoomGraph: Dispatch<SetStateAction<ZoomAndHighlightState>>;
+  dataKey:
+    | "RPM"
+    | "Speed"
+    | "nGear"
+    | "Throttle"
+    | "Brake"
+    | "DRS"
+    | "Distance";
 };
 
 export type AxisDomain = [string | number, string | number];

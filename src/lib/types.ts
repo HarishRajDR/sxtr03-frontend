@@ -105,7 +105,7 @@ export type TelemetryData = {
   d1nGear: number | null;
   d1Throttle: number | null;
   d1Brake: number | null;
-  d1DRS: number | null;
+  d1DRS: string | null;
   d1Distance: number | null;
   d1Time: number | null;
   d2RPM?: number | null;
@@ -113,7 +113,7 @@ export type TelemetryData = {
   d2nGear?: number | null;
   d2Throttle?: number | null;
   d2Brake?: number | null;
-  d2DRS?: number | null;
+  d2DRS?: string | null;
   d2Distance?: number | null;
   d2Time?: number | null;
 };

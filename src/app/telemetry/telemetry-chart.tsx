@@ -1,9 +1,10 @@
 "use client";
 
 import { ZoomOut } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   CartesianGrid,
+  type CurveType,
   type EasingInput,
   type Margin,
   type MouseHandlerDataParam,
@@ -38,30 +39,38 @@ type animationConfiguration = {
   duration: number;
 };
 
-// zoom initial state
+// Shared zoom state: ONLY the x-range and the drag highlight.
+// Every chart reads this, so zooming/highlighting on one syncs all of them.
+// Y-domains are intentionally NOT shared; each chart owns its own.
 const initialState: ZoomAndHighlightState = {
   left: "dataMin",
   right: "dataMax",
   refAreaLeft: undefined,
   refAreaRight: undefined,
-  top: "dataMax+1",
-  bottom: "dataMin-1",
-  top2: "dataMax+20",
-  bottom2: "dataMin-20",
   animation: true,
 };
 
-const getYDomain = (
+// Channels with a natural scale never rescale when zooming.
+const FIXED_Y_DOMAINS: Partial<Record<string, AxisDomain>> = {
+  Throttle: [0, 100],
+  Brake: [0, 1],
+  nGear: [0, 8],
+  DRS: [0, 14],
+};
+
+// Fit a y-domain to the values visible inside [from, to] for ONE channel.
+function getYDomain(
   data: TelemetryData[],
+  dataKey: ChartProps["dataKey"],
   from: number,
   to: number,
-): AxisDomain => {
+): AxisDomain {
   const values = data
     .filter((point) => {
       const distance = point.d1Distance;
       return distance !== null && distance >= from && distance <= to;
     })
-    .flatMap((point) => [point.d1Speed, point.d2Speed ?? null])
+    .flatMap((point) => [point[`d1${dataKey}`], point[`d2${dataKey}`] ?? null])
     .filter(
       (value): value is number => value !== null && Number.isFinite(value),
     );
@@ -75,7 +84,7 @@ const getYDomain = (
   const padding = Math.max((max - min) * 0.1, 5);
 
   return [Math.max(0, Math.floor(min - padding)), Math.ceil(max + padding)];
-};
+}
 
 function TelemetryChart({
   cornerData,
@@ -106,6 +115,39 @@ function TelemetryChart({
         </Button>
       </div>
       <Chart
+        dataKey="Speed"
+        telemetryData={telemetryData}
+        driver1Abbreviation={driver1Abbreviation}
+        driver2Abbreviation={driver2Abbreviation}
+        zoomGraph={zoomGraph}
+        setZoomGraph={setZoomGraph}
+      />
+      <Chart
+        dataKey="Throttle"
+        telemetryData={telemetryData}
+        driver1Abbreviation={driver1Abbreviation}
+        driver2Abbreviation={driver2Abbreviation}
+        zoomGraph={zoomGraph}
+        setZoomGraph={setZoomGraph}
+      />
+      <Chart
+        dataKey="Brake"
+        telemetryData={telemetryData}
+        driver1Abbreviation={driver1Abbreviation}
+        driver2Abbreviation={driver2Abbreviation}
+        zoomGraph={zoomGraph}
+        setZoomGraph={setZoomGraph}
+      />
+      <Chart
+        dataKey="nGear"
+        telemetryData={telemetryData}
+        driver1Abbreviation={driver1Abbreviation}
+        driver2Abbreviation={driver2Abbreviation}
+        zoomGraph={zoomGraph}
+        setZoomGraph={setZoomGraph}
+      />
+      <Chart
+        dataKey="DRS"
         telemetryData={telemetryData}
         driver1Abbreviation={driver1Abbreviation}
         driver2Abbreviation={driver2Abbreviation}
@@ -117,6 +159,7 @@ function TelemetryChart({
 }
 
 const Chart = ({
+  dataKey,
   telemetryData,
   driver1Abbreviation,
   driver2Abbreviation,
@@ -128,20 +171,18 @@ const Chart = ({
     ...telemetryData.map((p) => p.d2Distance || 0),
   );
 
-  const ticks = Array.from(
+  const distanceTicks = Array.from(
     { length: Math.floor(maxDistance / 500) + 1 },
     (_, i) => i * 500,
   );
 
-  const colors = {
-    Speed: "#fdfb04",
-    nGear: "#2093a9",
-    Throttle: "#e46812",
-    Brake: "#e30803",
-    DRS: "#ec377d",
+  const margin: Partial<Margin> = {
+    top: 25,
+    right: 10,
+    bottom: 25,
+    left: 0,
   };
 
-  const margin: Partial<Margin> = { top: 0, right: 0, bottom: 0, left: 0 };
   const cursor = "crosshair";
 
   /* Animation easing In Out Circ */
@@ -165,6 +206,11 @@ const Chart = ({
   const cartesianGridStroke = "#18181b";
 
   // Zoom and Highlight Stuff
+  const { left, right, refAreaLeft, refAreaRight } = zoomGraph;
+
+  const isZoomed = left !== "dataMin" || right !== "dataMax";
+
+  // Only writes the shared x-range. Every chart picks it up.
   const zoom = useCallback(() => {
     setZoomGraph((prev) => {
       let { refAreaLeft, refAreaRight } = prev;
@@ -185,24 +231,16 @@ const Chart = ({
         [refAreaLeft, refAreaRight] = [refAreaRight, refAreaLeft];
       }
 
-      const [top, bottom] = getYDomain(
-        telemetryData,
-        Number(refAreaLeft),
-        Number(refAreaRight),
-      );
-
       return {
         ...prev,
         refAreaLeft: undefined,
         refAreaRight: undefined,
         left: refAreaLeft,
         right: refAreaRight,
-        bottom,
-        top,
         animation: true,
       };
     });
-  }, [telemetryData, setZoomGraph]);
+  }, [setZoomGraph]);
 
   const handleMouseDown = useCallback(
     (event: MouseHandlerDataParam) => {
@@ -233,12 +271,102 @@ const Chart = ({
     [setZoomGraph],
   );
 
-  const { left, right, top, bottom, refAreaLeft, refAreaRight } = zoomGraph;
+  // Each chart computes its OWN y-domain from the shared x-range.
+  const yDomain = useMemo<AxisDomain | undefined>(() => {
+    const fixed = FIXED_Y_DOMAINS[dataKey];
+    if (fixed) return fixed; // Throttle / Brake / nGear / DRS never rescale
+    if (!isZoomed) return undefined; // Speed, unzoomed: let recharts auto-fit
+    return getYDomain(telemetryData, dataKey, Number(left), Number(right));
+  }, [dataKey, isZoomed, left, right, telemetryData]);
 
-  const isZoomed = left !== "dataMin" || right !== "dataMax";
+  // dataKeys
+  const getColor = () => {
+    switch (dataKey) {
+      case "Speed":
+        return "#fdfb04";
+
+      case "nGear":
+        return "#2093a9";
+
+      case "Throttle":
+        return "#e46812";
+
+      case "Brake":
+        return "#e30803";
+
+      case "DRS":
+        return "#ec377d";
+
+      default:
+        return "#ffffff";
+    }
+  };
+
+  const getUnit = () => {
+    switch (dataKey) {
+      case "Speed":
+        return "Km/h";
+
+      case "nGear":
+        return "";
+
+      case "Throttle":
+        return "%";
+
+      default:
+        return "";
+    }
+  };
+
+  const getChartType = (): CurveType => {
+    switch (dataKey) {
+      case "Speed":
+      case "Throttle":
+        return "basis";
+
+      case "Brake":
+      case "nGear":
+      case "DRS":
+        return "step";
+
+      default:
+        return "basis";
+    }
+  };
+
+  const getYAxisTicks = (): string[] | number[] | undefined => {
+    switch (dataKey) {
+      case "Speed":
+        return [0, 50, 100, 150, 200, 250, 300, 350];
+
+      case "Throttle":
+        return [0, 50, 100];
+
+      case "nGear":
+        return [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+      case "Brake":
+        return [0, 1];
+
+      case "DRS":
+        return ["OFF", "AVL", "ON"];
+    }
+  };
+
+  const getHeight = (): number => {
+    switch (dataKey) {
+      case "Throttle":
+      case "Brake":
+      case "DRS":
+        return 200;
+
+      default:
+        return 250;
+    }
+  };
 
   return (
-    <ResponsiveContainer height={200}>
+    <ResponsiveContainer height={getHeight()}>
       <LineChart
         data={telemetryData}
         responsive
@@ -249,30 +377,30 @@ const Chart = ({
         onMouseUp={zoom}
       >
         <Line
-          dataKey={"d1Speed"}
+          dataKey={`d1${dataKey}`}
           dot={false}
-          type={"basis"}
+          type={getChartType()}
           activeDot={{
             ...dotConfiguration,
-            stroke: colors.Speed,
-            fill: colors.Speed,
+            stroke: getColor(),
+            fill: getColor(),
           }}
-          stroke={colors.Speed}
+          stroke={getColor()}
           strokeWidth={strokeConfiguration.width}
           animationEasing={animationConfiguration.easing}
           animationDuration={isZoomed ? 500 : animationConfiguration.duration}
-          unit={"Km/h"}
+          unit={getUnit()}
         />
         <Line
-          dataKey={"d2Speed"}
+          dataKey={`d2${dataKey}`}
           dot={false}
-          type={"basis"}
+          type={getChartType()}
           activeDot={{
             ...dotConfiguration,
-            stroke: colors.Speed,
+            stroke: getColor(),
             fill: "#18181b",
           }}
-          stroke={colors.Speed}
+          stroke={getColor()}
           strokeWidth={strokeConfiguration.width}
           strokeDasharray={strokeConfiguration.dasharray}
           animationEasing={animationConfiguration.easing}
@@ -283,22 +411,30 @@ const Chart = ({
           stroke={axisStroke}
           dataKey={"d1Distance"}
           type="number"
-          ticks={isZoomed ? undefined : ticks}
+          ticks={isZoomed ? undefined : distanceTicks}
           axisLine={false}
           tickLine={false}
           fontFamily={axisFontFamily}
           domain={isZoomed ? [left, right] : undefined}
           allowDataOverflow={isZoomed}
+          hide={dataKey !== "Speed" && dataKey !== "DRS"}
+          orientation={dataKey === "Speed" ? "top" : "bottom"}
         />
         <YAxis
           stroke={axisStroke}
-          type="number"
-          ticks={isZoomed ? undefined : [0, 50, 100, 150, 200, 250, 300, 350]}
+          type={dataKey !== "DRS" ? "number" : "category"}
+          // Zoomed Speed uses auto ticks; fixed channels keep their custom ticks.
+          ticks={isZoomed && dataKey === "Speed" ? undefined : getYAxisTicks()}
+          tickFormatter={
+            dataKey === "Brake"
+              ? (value) => (value === 1 ? "ON" : "OFF")
+              : undefined
+          }
           axisLine={false}
           tickLine={false}
           fontFamily={axisFontFamily}
-          domain={isZoomed ? [top, bottom] : undefined}
-          allowDataOverflow={isZoomed}
+          domain={yDomain}
+          allowDataOverflow={yDomain !== undefined}
         />
         <Tooltip
           content={(props) => (
@@ -309,21 +445,21 @@ const Chart = ({
             />
           )}
           cursor={{
-            stroke: `${colors.Speed}73`,
+            stroke: `${getColor()}73`,
             strokeWidth: 1,
             strokeDasharray: "4 4",
           }}
         />
 
-        {/* Highlight selected region */}
+        {/* Highlight selected region (shared state, so it shows on every chart) */}
 
         {refAreaLeft !== undefined && refAreaRight !== undefined ? (
           <ReferenceArea
             x1={refAreaLeft}
             x2={refAreaRight}
             strokeOpacity={0.3}
-            stroke={colors.Speed}
-            fill={colors.Speed}
+            stroke={getColor()}
+            fill={getColor()}
             fillOpacity={0.15}
           />
         ) : null}
