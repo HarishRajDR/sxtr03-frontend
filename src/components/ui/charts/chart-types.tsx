@@ -20,14 +20,7 @@ export type ChartProps = {
   driver2Abbreviation?: string;
   zoomGraph: ZoomAndHighlightState;
   setZoomGraph: Dispatch<SetStateAction<ZoomAndHighlightState>>;
-  dataKey:
-    | "RPM"
-    | "Speed"
-    | "nGear"
-    | "Throttle"
-    | "Brake"
-    | "DRS"
-    | "Distance";
+  dataKey: "RPM" | "Speed" | "nGear" | "Throttle" | "Brake" | "DRS";
 };
 
 export type AxisDomain = [string | number, string | number];
