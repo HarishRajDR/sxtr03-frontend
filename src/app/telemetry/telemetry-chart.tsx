@@ -27,6 +27,8 @@ import type {
   ZoomAndHighlightState,
 } from "@/components/ui/charts/chart-types";
 import { Popover } from "@/components/ui/Popover";
+import { Radio, RadioGroup } from "@/components/ui/RadioGroup";
+import { Separator } from "@/components/ui/Separator";
 import { Switch } from "@/components/ui/Switch";
 import type { CornerData, TelemetryData } from "@/lib/types";
 
@@ -45,6 +47,7 @@ type animationConfiguration = {
 // Params
 const TELEMETRY_PARAMS: Array<ChartProps["dataKey"]> = [
   "Speed",
+  "RPM",
   "Throttle",
   "Brake",
   "nGear",
@@ -121,6 +124,15 @@ function TelemetryChart({
     DRS: true,
   });
 
+  const [tooltipBehaviour, setTooltipBehaviour] =
+    useState<ChartProps["tooltipBehaviour"]>("one");
+
+  const onChangeHandler = (value: string) => {
+    if (value === "normal" || value === "sync" || value === "one") {
+      setTooltipBehaviour(value);
+    }
+  };
+
   return (
     <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
       <div className="w-full flex justify-end mb-3 gap-1">
@@ -137,17 +149,32 @@ function TelemetryChart({
             <SlidersHorizontal size={16} strokeWidth={3} />
           </Button>
           <Popover className="flex flex-col gap-2 p-4">
-            {TELEMETRY_PARAMS.map((item) => (
-              <Switch
-                key={item}
-                isSelected={show[item]}
-                onChange={(isSelected) => {
-                  setShow((prev) => ({ ...prev, [item]: isSelected }));
-                }}
-              >
-                {item}
-              </Switch>
-            ))}
+            <div className="flex flex-col gap-1">
+              <p className="font-mono uppercase text-xs">
+                {"Toggle visibility"}
+              </p>
+              {TELEMETRY_PARAMS.map((item) => (
+                <Switch
+                  key={item}
+                  isSelected={show[item]}
+                  onChange={(isSelected) => {
+                    setShow((prev) => ({ ...prev, [item]: isSelected }));
+                  }}
+                >
+                  {item}
+                </Switch>
+              ))}
+            </div>
+            <Separator />
+            <RadioGroup
+              label="Tooltip Behaviour"
+              value={tooltipBehaviour}
+              onChange={onChangeHandler}
+            >
+              <Radio value="one">{"Display all values"}</Radio>
+              <Radio value="normal">{"Separate tooltip"}</Radio>
+              <Radio value="sync">{"Sync tooltips"}</Radio>
+            </RadioGroup>
           </Popover>
         </DialogTrigger>
       </div>
@@ -162,6 +189,7 @@ function TelemetryChart({
               driver2Abbreviation={driver2Abbreviation}
               zoomGraph={zoomGraph}
               setZoomGraph={setZoomGraph}
+              tooltipBehaviour={tooltipBehaviour}
             />
           )
         );
@@ -176,6 +204,7 @@ const Chart = ({
   driver1Abbreviation,
   driver2Abbreviation,
   zoomGraph,
+  tooltipBehaviour,
   setZoomGraph,
 }: ChartProps) => {
   const maxDistance = Math.max(
@@ -297,6 +326,9 @@ const Chart = ({
       case "Speed":
         return "#fdfb04";
 
+      case "RPM":
+        return "#00ff73";
+
       case "nGear":
         return "#2093a9";
 
@@ -331,6 +363,7 @@ const Chart = ({
     switch (dataKey) {
       case "Speed":
       case "Throttle":
+      case "RPM":
         return "basis";
 
       case "Brake":
@@ -371,6 +404,11 @@ const Chart = ({
     }
   };
 
+  const RPMFormatter = new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    compactDisplay: "short",
+  });
+
   return (
     <ResponsiveContainer height={getHeight()}>
       <LineChart
@@ -381,6 +419,7 @@ const Chart = ({
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={zoom}
+        syncId={tooltipBehaviour === "sync" ? "sync-id" : undefined}
       >
         <Line
           dataKey={`d1${dataKey}`}
@@ -436,7 +475,9 @@ const Chart = ({
               ? (value) => (value === 1 ? "ON" : "OFF")
               : dataKey === "nGear"
                 ? (value) => (value === 0 ? "N" : value)
-                : undefined
+                : dataKey === "RPM"
+                  ? (value) => RPMFormatter.format(value)
+                  : undefined
           }
           axisLine={false}
           tickLine={false}
@@ -451,6 +492,7 @@ const Chart = ({
               {...props}
               driver1Abbreviation={driver1Abbreviation}
               driver2Abbreviation={driver2Abbreviation || ""}
+              oneBigTooltip={tooltipBehaviour === "one"}
             />
           )}
           cursor={{
