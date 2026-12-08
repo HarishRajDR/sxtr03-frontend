@@ -133,7 +133,12 @@ function TelemetryChart({
     useState<ChartProps["tooltipBehaviour"]>("one");
 
   const onChangeHandler = (value: string) => {
-    if (value === "normal" || value === "sync" || value === "one") {
+    if (
+      value === "normal" ||
+      value === "sync" ||
+      value === "one" ||
+      value === "disable"
+    ) {
       setTooltipBehaviour(value);
     }
   };
@@ -181,6 +186,7 @@ function TelemetryChart({
               <Radio value="one">{"Display all values"}</Radio>
               <Radio value="normal">{"Separate tooltip"}</Radio>
               <Radio value="sync">{"Sync tooltips"}</Radio>
+              <Radio value="disable">{"Disable tooltips"}</Radio>
             </RadioGroup>
           </Popover>
         </DialogTrigger>
@@ -499,21 +505,23 @@ const Chart = ({
           allowDataOverflow={yDomain !== undefined}
           padding={{ bottom: 25, top: 25 }}
         />
-        <Tooltip
-          content={(props) => (
-            <CustomTooltipContent
-              {...props}
-              driver1Abbreviation={driver1Abbreviation}
-              driver2Abbreviation={driver2Abbreviation || ""}
-              oneBigTooltip={tooltipBehaviour === "one"}
-            />
-          )}
-          cursor={{
-            stroke: `${getColor()}73`,
-            strokeWidth: 1,
-            strokeDasharray: "4 4",
-          }}
-        />
+        {tooltipBehaviour !== "disable" && (
+          <Tooltip
+            content={(props) => (
+              <CustomTooltipContent
+                {...props}
+                driver1Abbreviation={driver1Abbreviation}
+                driver2Abbreviation={driver2Abbreviation || ""}
+                oneBigTooltip={tooltipBehaviour === "one"}
+              />
+            )}
+            cursor={{
+              stroke: `${getColor()}73`,
+              strokeWidth: 1,
+              strokeDasharray: "4 4",
+            }}
+          />
+        )}
 
         {showCorner &&
           cornerData.map((corner) => (

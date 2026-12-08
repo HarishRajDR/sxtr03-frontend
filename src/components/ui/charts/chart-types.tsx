@@ -23,7 +23,7 @@ export type ChartProps = {
   zoomGraph: ZoomAndHighlightState;
   setZoomGraph: Dispatch<SetStateAction<ZoomAndHighlightState>>;
   dataKey: "RPM" | "Speed" | "nGear" | "Throttle" | "Brake" | "DRS";
-  tooltipBehaviour: "normal" | "sync" | "one";
+  tooltipBehaviour: "normal" | "sync" | "one" | "disable";
   showCorner: boolean;
 };
 
