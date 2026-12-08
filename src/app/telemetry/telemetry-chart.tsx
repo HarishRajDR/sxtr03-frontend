@@ -356,9 +356,6 @@ const Chart = ({
 
       case "Brake":
         return [0, 1];
-
-      case "DRS":
-        return ["OFF", "AVL", "ON"];
     }
   };
 
