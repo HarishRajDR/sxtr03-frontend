@@ -3,6 +3,8 @@ import {
   createHorizontalChart,
   type TooltipContentProps,
   Line as unTypedLine,
+  ReferenceArea as unTypedReferenceArea,
+  ReferenceLine as unTypedReferenceLine,
   Tooltip as unTypedTooltip,
   XAxis as unTypedXAxis,
   YAxis as unTypedYAxis,
@@ -15,6 +17,8 @@ const TypedCharts = createHorizontalChart<TelemetryData, string, number>()({
   unTypedYAxis,
   unTypedLine,
   unTypedTooltip,
+  unTypedReferenceLine,
+  unTypedReferenceArea,
 });
 
 export const CustomTooltipContent = ({
@@ -119,4 +123,6 @@ export const {
   unTypedYAxis: YAxis,
   unTypedLine: Line,
   unTypedTooltip: Tooltip,
+  unTypedReferenceArea: ReferenceArea,
+  unTypedReferenceLine: ReferenceLine,
 } = TypedCharts;

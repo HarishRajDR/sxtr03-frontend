@@ -9,7 +9,6 @@ import {
   type EasingInput,
   type Margin,
   type MouseHandlerDataParam,
-  ReferenceArea,
   ResponsiveContainer,
 } from "recharts";
 import { Button } from "@/components/ui/Button";
@@ -17,6 +16,8 @@ import {
   CustomTooltipContent,
   Line,
   LineChart,
+  ReferenceArea,
+  ReferenceLine,
   Tooltip,
   XAxis,
   YAxis,
@@ -26,6 +27,7 @@ import type {
   ChartProps,
   ZoomAndHighlightState,
 } from "@/components/ui/charts/chart-types";
+import { Label } from "@/components/ui/Field";
 import { Popover } from "@/components/ui/Popover";
 import { Radio, RadioGroup } from "@/components/ui/RadioGroup";
 import { Separator } from "@/components/ui/Separator";
@@ -104,6 +106,7 @@ function TelemetryChart({
   telemetryData,
   driver1Abbreviation,
   driver2Abbreviation,
+  cornerData,
 }: TelemetryChartProps) {
   const [zoomGraph, setZoomGraph] =
     useState<ZoomAndHighlightState>(initialState);
@@ -123,6 +126,8 @@ function TelemetryChart({
     nGear: true,
     DRS: true,
   });
+
+  const [showCorner, setShowCorner] = useState<boolean>(true);
 
   const [tooltipBehaviour, setTooltipBehaviour] =
     useState<ChartProps["tooltipBehaviour"]>("one");
@@ -164,13 +169,15 @@ function TelemetryChart({
                   {item}
                 </Switch>
               ))}
+              <Switch isSelected={showCorner} onChange={setShowCorner}>
+                {"Corners"}
+              </Switch>
             </div>
             <Separator />
-            <RadioGroup
-              label="Tooltip Behaviour"
-              value={tooltipBehaviour}
-              onChange={onChangeHandler}
-            >
+            <RadioGroup value={tooltipBehaviour} onChange={onChangeHandler}>
+              <Label className="font-mono uppercase text-xs">
+                {"Tooltip Behaviour"}
+              </Label>
               <Radio value="one">{"Display all values"}</Radio>
               <Radio value="normal">{"Separate tooltip"}</Radio>
               <Radio value="sync">{"Sync tooltips"}</Radio>
@@ -185,11 +192,13 @@ function TelemetryChart({
               key={dataKey}
               dataKey={dataKey}
               telemetryData={telemetryData}
+              cornerData={cornerData}
               driver1Abbreviation={driver1Abbreviation}
               driver2Abbreviation={driver2Abbreviation}
               zoomGraph={zoomGraph}
               setZoomGraph={setZoomGraph}
               tooltipBehaviour={tooltipBehaviour}
+              showCorner={showCorner}
             />
           )
         );
@@ -201,10 +210,12 @@ function TelemetryChart({
 const Chart = ({
   dataKey,
   telemetryData,
+  cornerData,
   driver1Abbreviation,
   driver2Abbreviation,
   zoomGraph,
   tooltipBehaviour,
+  showCorner,
   setZoomGraph,
 }: ChartProps) => {
   const maxDistance = Math.max(
@@ -504,8 +515,26 @@ const Chart = ({
           }}
         />
 
-        {/* Highlight selected region (shared state, so it shows on every chart) */}
+        {showCorner &&
+          cornerData.map((corner) => (
+            <ReferenceLine
+              key={corner.Number}
+              x={corner.Distance}
+              stroke={"#555555"}
+              strokeDasharray={strokeConfiguration.dasharray}
+              label={{
+                value: `${corner.Number}${corner.Letter}`,
+                position: "insideTop",
+                fontFamily: axisFontFamily,
+                fontSize: 12,
+                background: {
+                  fill: "#111111",
+                },
+              }}
+            />
+          ))}
 
+        {/* Highlight selected region (shared state, so it shows on every chart) */}
         {refAreaLeft !== undefined && refAreaRight !== undefined ? (
           <ReferenceArea
             x1={refAreaLeft}

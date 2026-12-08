@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { TelemetryData } from "@/lib/types";
+import type { CornerData, TelemetryData } from "@/lib/types";
 
 export type AdditionalTooltipProps = {
   driver1Abbreviation: string;
@@ -17,12 +17,14 @@ export type ZoomAndHighlightState = {
 
 export type ChartProps = {
   telemetryData: TelemetryData[];
+  cornerData: CornerData[];
   driver1Abbreviation: string;
   driver2Abbreviation?: string;
   zoomGraph: ZoomAndHighlightState;
   setZoomGraph: Dispatch<SetStateAction<ZoomAndHighlightState>>;
   dataKey: "RPM" | "Speed" | "nGear" | "Throttle" | "Brake" | "DRS";
   tooltipBehaviour: "normal" | "sync" | "one";
+  showCorner: boolean;
 };
 
 export type AxisDomain = [string | number, string | number];
