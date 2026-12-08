@@ -477,7 +477,9 @@ const Chart = ({
                 ? (value) => (value === 0 ? "N" : value)
                 : dataKey === "RPM"
                   ? (value) => RPMFormatter.format(value)
-                  : undefined
+                  : dataKey === "Throttle"
+                    ? (value) => `${value}%`
+                    : undefined
           }
           axisLine={false}
           tickLine={false}

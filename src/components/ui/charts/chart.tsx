@@ -59,7 +59,7 @@ export const CustomTooltipContent = ({
     };
 
     const unit = {
-      Speed: "Km/h",
+      Speed: " Km/h",
       Throttle: "%",
       RPM: "",
       nGear: "",
@@ -76,13 +76,13 @@ export const CustomTooltipContent = ({
               <div className="flex items-center justify-start gap-2 flex-1">
                 <Circle fill={colors[param]} color={colors[param]} size={12} />
                 <p>{driver1Abbreviation}</p>
-                <p>{`${all_values[`d1${param}`]} ${unit[param]}`}</p>
+                <p>{`${all_values[`d1${param}`]}${unit[param]}`}</p>
               </div>
               {d2 && (
                 <div className="flex items-center justify-start gap-2 flex-1">
                   <Circle color={colors[param]} size={12} />
                   <p>{driver2Abbreviation}</p>
-                  <p>{`${all_values[`d2${param}`]} ${unit[param]}`}</p>
+                  <p>{`${all_values[`d2${param}`]}${unit[param]}`}</p>
                 </div>
               )}
             </div>
@@ -99,13 +99,13 @@ export const CustomTooltipContent = ({
         <div className="flex items-center justify-between gap-2">
           <Circle fill={d1.color} color={d1.color} size={12} />
           <p>{driver1Abbreviation}</p>
-          <p>{`${d1.value} ${d1.unit}`}</p>
+          <p>{`${d1.value}${d1.unit}`}</p>
         </div>
         {d2 && (
           <div className="flex items-center justify-between gap-2">
             <Circle color={d1.color} size={12} />
             <p>{driver2Abbreviation}</p>
-            <p>{`${d2.value} ${d1.unit}`}</p>
+            <p>{`${d2.value}${d1.unit}`}</p>
           </div>
         )}
       </div>
