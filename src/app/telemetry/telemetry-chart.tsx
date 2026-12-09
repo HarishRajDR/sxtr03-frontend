@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Circle,
-  Cloud,
-  Share2,
-  SlidersHorizontal,
-  ZoomOut,
-} from "lucide-react";
+import { Circle, Share2, SlidersHorizontal, ZoomOut } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { DialogTrigger } from "react-aria-components";
 import {
@@ -153,14 +147,6 @@ function TelemetryChart({
   return (
     <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
       <div className="w-full flex justify-between mb-3 gap-1">
-        <div className="flex gap-1">
-          <Button type="button" variant="secondary">
-            <Cloud size={16} strokeWidth={3} />
-          </Button>
-          <Button type="button" variant="secondary">
-            <Share2 size={16} strokeWidth={3} />
-          </Button>
-        </div>
         <div className="flex gap-2 font-mono text-sm bg-neutral-900 px-3 rounded-xl">
           <div className="flex items-center gap-1">
             <Circle fill={"#ffffff"} color={"#ffffff"} size={12} />
@@ -216,6 +202,15 @@ function TelemetryChart({
               </RadioGroup>
             </Popover>
           </DialogTrigger>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() =>
+              navigator.clipboard.writeText(window.location.toString())
+            }
+          >
+            <Share2 size={16} strokeWidth={3} />
+          </Button>
         </div>
       </div>
       {TELEMETRY_PARAMS.map((dataKey) => {
