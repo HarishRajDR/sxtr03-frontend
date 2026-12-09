@@ -1,10 +1,17 @@
 "use client";
 
-import { SlidersHorizontal, ZoomOut } from "lucide-react";
+import {
+  Circle,
+  Cloud,
+  Share2,
+  SlidersHorizontal,
+  ZoomOut,
+} from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { DialogTrigger } from "react-aria-components";
 import {
   CartesianGrid,
+  Label as ChartLabel,
   type CurveType,
   type EasingInput,
   type Margin,
@@ -145,51 +152,71 @@ function TelemetryChart({
 
   return (
     <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
-      <div className="w-full flex justify-end mb-3 gap-1">
-        <Button
-          type="button"
-          onClick={zoomOut}
-          isDisabled={!isZoomed}
-          variant="secondary"
-        >
-          <ZoomOut size={16} strokeWidth={3} />
-        </Button>
-        <DialogTrigger>
+      <div className="w-full flex justify-between mb-3 gap-1">
+        <div className="flex gap-1">
           <Button type="button" variant="secondary">
-            <SlidersHorizontal size={16} strokeWidth={3} />
+            <Cloud size={16} strokeWidth={3} />
           </Button>
-          <Popover className="flex flex-col gap-2 p-4">
-            <div className="flex flex-col gap-1">
-              <p className="font-mono uppercase text-xs">
-                {"Toggle visibility"}
-              </p>
-              {TELEMETRY_PARAMS.map((item) => (
-                <Switch
-                  key={item}
-                  isSelected={show[item]}
-                  onChange={(isSelected) => {
-                    setShow((prev) => ({ ...prev, [item]: isSelected }));
-                  }}
-                >
-                  {item}
+          <Button type="button" variant="secondary">
+            <Share2 size={16} strokeWidth={3} />
+          </Button>
+        </div>
+        <div className="flex gap-2 font-mono text-sm bg-neutral-900 px-3 rounded-xl">
+          <div className="flex items-center gap-1">
+            <Circle fill={"#ffffff"} color={"#ffffff"} size={12} />
+            <p>{driver1Abbreviation}</p>
+          </div>
+          <div className="flex items-center gap-1">
+            <Circle color={"#ffffff"} size={12} />
+            <p>{driver2Abbreviation}</p>
+          </div>
+        </div>
+        <div className="flex gap-1">
+          <Button
+            type="button"
+            onClick={zoomOut}
+            isDisabled={!isZoomed}
+            variant="secondary"
+          >
+            <ZoomOut size={16} strokeWidth={3} />
+          </Button>
+          <DialogTrigger>
+            <Button type="button" variant="secondary">
+              <SlidersHorizontal size={16} strokeWidth={3} />
+            </Button>
+            <Popover className="flex flex-col gap-2 p-4">
+              <div className="flex flex-col gap-1">
+                <p className="font-mono uppercase text-xs">
+                  {"Toggle visibility"}
+                </p>
+                {TELEMETRY_PARAMS.map((item) => (
+                  <Switch
+                    key={item}
+                    isSelected={show[item]}
+                    onChange={(isSelected) => {
+                      setShow((prev) => ({ ...prev, [item]: isSelected }));
+                    }}
+                  >
+                    {item}
+                  </Switch>
+                ))}
+                <Switch isSelected={showCorner} onChange={setShowCorner}>
+                  {"Corners"}
                 </Switch>
-              ))}
-              <Switch isSelected={showCorner} onChange={setShowCorner}>
-                {"Corners"}
-              </Switch>
-            </div>
-            <Separator />
-            <RadioGroup value={tooltipBehaviour} onChange={onChangeHandler}>
-              <Label className="font-mono uppercase text-xs">
-                {"Tooltip Behaviour"}
-              </Label>
-              <Radio value="one">{"Display all values"}</Radio>
-              <Radio value="normal">{"Separate tooltip"}</Radio>
-              <Radio value="sync">{"Sync tooltips"}</Radio>
-              <Radio value="disable">{"Disable tooltips"}</Radio>
-            </RadioGroup>
-          </Popover>
-        </DialogTrigger>
+              </div>
+              <Separator />
+              <RadioGroup value={tooltipBehaviour} onChange={onChangeHandler}>
+                <Label className="font-mono uppercase text-xs">
+                  {"Tooltip Behaviour"}
+                </Label>
+                <Radio value="one">{"Display all values"}</Radio>
+                <Radio value="normal">{"Separate tooltip"}</Radio>
+                <Radio value="sync">{"Sync tooltips"}</Radio>
+                <Radio value="disable">{"Disable tooltips"}</Radio>
+              </RadioGroup>
+            </Popover>
+          </DialogTrigger>
+        </div>
       </div>
       {TELEMETRY_PARAMS.map((dataKey) => {
         return (
@@ -238,7 +265,7 @@ const Chart = ({
     top: 0,
     right: 10,
     bottom: 0,
-    left: 10,
+    left: -10,
   };
 
   const cursor = "crosshair";
@@ -246,7 +273,7 @@ const Chart = ({
   /* Animation easing In Out Circ */
   const animationConfiguration: animationConfiguration = {
     easing: "cubic-bezier(0.85, 0.09, 0.15, 0.91)",
-    duration: 2000,
+    duration: 750,
   };
 
   const dotConfiguration = {
@@ -261,6 +288,7 @@ const Chart = ({
 
   const axisStroke = "#ffffff";
   const axisFontFamily = "JetBrains Mono";
+  const axisFontSize = 14;
   const cartesianGridStroke = "#18181b";
 
   // Zoom and Highlight Stuff
@@ -438,6 +466,15 @@ const Chart = ({
         onMouseUp={zoom}
         syncId={tooltipBehaviour === "sync" ? "sync-id" : undefined}
       >
+        <ChartLabel
+          position={"insideBottomLeft"}
+          offset={10}
+          fontFamily={axisFontFamily}
+          fill={getColor()}
+          fontSize={12}
+        >
+          {`${dataKey} ${getUnit()}`}
+        </ChartLabel>
         <Line
           dataKey={`d1${dataKey}`}
           dot={false}
@@ -450,7 +487,7 @@ const Chart = ({
           stroke={getColor()}
           strokeWidth={strokeConfiguration.width}
           animationEasing={animationConfiguration.easing}
-          animationDuration={isZoomed ? 500 : animationConfiguration.duration}
+          animationDuration={animationConfiguration.duration}
           unit={getUnit()}
         />
         <Line
@@ -466,7 +503,7 @@ const Chart = ({
           strokeWidth={strokeConfiguration.width}
           strokeDasharray={strokeConfiguration.dasharray}
           animationEasing={animationConfiguration.easing}
-          animationDuration={isZoomed ? 500 : animationConfiguration.duration}
+          animationDuration={animationConfiguration.duration}
         />
         <CartesianGrid stroke={cartesianGridStroke} />
         <XAxis
@@ -476,6 +513,7 @@ const Chart = ({
           ticks={isZoomed ? undefined : distanceTicks}
           axisLine={false}
           tickLine={false}
+          fontSize={axisFontSize}
           fontFamily={axisFontFamily}
           domain={isZoomed ? [left, right] : undefined}
           allowDataOverflow={isZoomed}
@@ -500,6 +538,7 @@ const Chart = ({
           }
           axisLine={false}
           tickLine={false}
+          fontSize={axisFontSize}
           fontFamily={axisFontFamily}
           domain={yDomain}
           allowDataOverflow={yDomain !== undefined}
