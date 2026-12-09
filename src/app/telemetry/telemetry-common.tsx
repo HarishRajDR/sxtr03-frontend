@@ -1,3 +1,9 @@
+import {
+  CircleQuestionMark,
+  Flag as FlagLucide,
+  Rabbit,
+  Snail,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Focusable, PreviewTrigger } from "react-aria-components";
 import { twMerge } from "tailwind-merge";
@@ -76,9 +82,10 @@ export const DriverDetailsTile = ({
             tyreLife={LapDetails.TyreLife}
             freshTyre={LapDetails.FreshTyre}
           />
-          <div className="text-center rounded-full px-2 py-1 text-sm font-black flex-1 text-black bg-fuchsia-200">
-            {`Lap ${LapDetails.LapNumber}`}
-          </div>
+          <LapNumber
+            lapNumber={LapDetails.LapNumber}
+            trackStatus={LapDetails.TrackStatus}
+          />
           {delta && (
             <div
               className={twMerge(
@@ -183,7 +190,92 @@ export const TyreCompound = ({
         </div>
       </Focusable>
       <Popover className="px-3 py-1.5" placement="bottom">
-        {freshTyre ? "Fresh Tyre" : `Tyre Life: ${tyreLife} Laps old`}
+        <p className="font-mono uppercase text-xs">{"Tyre Life"}</p>
+        <p>{freshTyre ? "Fresh Tyre" : `${tyreLife} Laps old`}</p>
+      </Popover>
+    </PreviewTrigger>
+  );
+};
+
+export const LapNumber = ({
+  lapNumber,
+  trackStatus,
+}: {
+  lapNumber: number;
+  trackStatus: string;
+}) => {
+  const getTrackStatus = () => {
+    const iconColor = "#fdfb04";
+
+    switch (trackStatus) {
+      case "1":
+        return (
+          <div className="flex gap-1 items-center">
+            <Rabbit size={16} />
+            <p>{"Track clear"}</p>
+          </div>
+        );
+
+      case "2":
+        return (
+          <div className="flex gap-1 items-center">
+            <FlagLucide size={16} fill={iconColor} color={iconColor} />
+            <p>{"Yellow flag"}</p>
+          </div>
+        );
+
+      case "4":
+        return (
+          <div className="flex gap-1 items-center">
+            <Snail size={16} color={iconColor} />
+            <p>{"Safety Car"}</p>
+          </div>
+        );
+
+      case "5":
+        return (
+          <div className="flex gap-1 items-center">
+            <FlagLucide size={16} fill={"#e30803"} color={"#e30803"} />
+            <p>{"Red Flag"}</p>
+          </div>
+        );
+
+      case "6":
+        return (
+          <div className="flex gap-1 items-center">
+            <Snail size={16} color={iconColor} />
+            <p>{"Virtual Safety Car deployed"}</p>
+          </div>
+        );
+
+      case "7":
+        return (
+          <div className="flex gap-1 items-center">
+            <Snail size={16} color={iconColor} />
+            <p>{"Virtual Safety Car ending"}</p>
+          </div>
+        );
+
+      default:
+        return (
+          <div className="flex gap-1 items-center">
+            <CircleQuestionMark size={16} />
+            <p>{"Unknown"}</p>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <PreviewTrigger>
+      <Focusable>
+        <div className="cursor-pointer text-center rounded-full px-2 py-1 text-sm font-black flex-1 text-black bg-fuchsia-200">
+          {`Lap ${lapNumber}`}
+        </div>
+      </Focusable>
+      <Popover className="px-3 py-1.5" placement="bottom">
+        <p className="font-mono uppercase text-xs">{"Track Status"}</p>
+        {getTrackStatus()}
       </Popover>
     </PreviewTrigger>
   );
