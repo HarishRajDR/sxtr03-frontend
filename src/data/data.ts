@@ -6,6 +6,7 @@ import data2022 from "@/data/2022.json";
 import data2023 from "@/data/2023.json";
 import data2024 from "@/data/2024.json";
 import data2025 from "@/data/2025.json";
+import data2026 from "@/data/2026.json";
 import type { RaceData } from "@/lib/types";
 
 export const getRaceData = (year: number) => {
@@ -33,6 +34,9 @@ export const getRaceData = (year: number) => {
 
     case 2025:
       return data2025 as RaceData;
+
+    case 2026:
+      return data2026 as RaceData;
 
     default:
       break;
