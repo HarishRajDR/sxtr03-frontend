@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Focusable, PreviewTrigger } from "react-aria-components";
+import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { Flag } from "@/components/Flag";
 import { Popover } from "@/components/ui/Popover";
@@ -38,6 +39,7 @@ export const DriverDetailsTile = ({
         );
       } catch (error) {
         console.error(error);
+        toast.error("Error fetching Nationality");
       }
     };
 

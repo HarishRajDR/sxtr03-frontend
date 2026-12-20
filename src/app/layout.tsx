@@ -4,6 +4,7 @@ import "./globals.css";
 import { ReactLenis } from "lenis/react";
 import localFont from "next/font/local";
 import { Suspense } from "react";
+import { Toaster } from "sonner";
 import DetailsProvider from "@/components/DetailsProvider";
 import Header from "@/components/Header";
 import Loading from "@/components/Loading";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <Suspense fallback={<Loading />}>
+          <Toaster richColors position="top-center" />
           <Header />
           <DetailsProvider>{children}</DetailsProvider>
         </Suspense>

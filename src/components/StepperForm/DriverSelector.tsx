@@ -8,6 +8,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { toast } from "sonner";
 import type { Drivers, Lap } from "@/lib/types";
 import { useDetails } from "../DetailsProvider";
 import Loading from "../Loading";
@@ -68,7 +69,10 @@ function DriverSelector({ setCurrentStep }: DriverSelectorProps) {
           setLoading(false);
           setDriverOptions(json.data);
         })
-        .catch((error) => console.error(error));
+        .catch((error) => {
+          console.error(error);
+          toast.error("Error fetching Driver data!");
+        });
     } else {
       router.push("/setup#step-1");
     }

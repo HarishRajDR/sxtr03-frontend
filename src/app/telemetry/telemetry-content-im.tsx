@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Flag } from "@/components/Flag";
 import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/Button";
@@ -55,6 +56,7 @@ function TelemetryContentIM() {
         setDriver1LapDetails(json.Driver1LapDetails);
       } catch (error) {
         console.error(error);
+        toast.error("Error fetching Telemetry data!");
       } finally {
         setLoading(false);
       }
@@ -133,6 +135,8 @@ function TelemetryContentIM() {
       </section>
     );
   }
+
+  toast.error("Error fetching Telemetry data!");
 
   return (
     <section className="w-full flex flex-col items-center justify-center px-3.5 mt-3.5">
