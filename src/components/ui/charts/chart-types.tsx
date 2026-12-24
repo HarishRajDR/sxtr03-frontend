@@ -5,6 +5,7 @@ export type AdditionalTooltipProps = {
   driver1Abbreviation: string;
   driver2Abbreviation: string;
   oneBigTooltip: boolean;
+  year: number;
 };
 
 export type ZoomAndHighlightState = {
@@ -25,6 +26,7 @@ export type ChartProps = {
   dataKey: "RPM" | "Speed" | "nGear" | "Throttle" | "Brake" | "DRS";
   tooltipBehaviour: "normal" | "sync" | "one" | "disable";
   showCorner: boolean;
+  year: number;
 };
 
 export type AxisDomain = [string | number, string | number];

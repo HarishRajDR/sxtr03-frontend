@@ -26,6 +26,7 @@ export const CustomTooltipContent = ({
   driver1Abbreviation,
   driver2Abbreviation,
   oneBigTooltip,
+  year,
 }: TooltipContentProps & AdditionalTooltipProps) => {
   if (payload.length === 0) {
     return <div></div>;
@@ -73,25 +74,35 @@ export const CustomTooltipContent = ({
 
     return (
       <div className="grid grid-row-2 grid-cols-3 text-xs justify-center gap-5 bg-zinc-900 p-3 font-mono text-left rounded-2xl border border-zinc-800 shadow">
-        {PARAM_KEYS.map((param) => (
-          <div key={param}>
-            <p>{formatName(`${param}`)}</p>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center justify-start gap-2 flex-1">
-                <Circle fill={colors[param]} color={colors[param]} size={12} />
-                <p>{driver1Abbreviation}</p>
-                <p>{`${all_values[`d1${param}`]}${unit[param]}`}</p>
-              </div>
-              {d2 && (
+        {PARAM_KEYS.map((param) => {
+          if (year >= 2026 && param === "DRS") {
+            return null;
+          }
+
+          return (
+            <div key={param}>
+              <p>{formatName(`${param}`)}</p>
+              <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-start gap-2 flex-1">
-                  <Circle color={colors[param]} size={12} />
-                  <p>{driver2Abbreviation}</p>
-                  <p>{`${all_values[`d2${param}`]}${unit[param]}`}</p>
+                  <Circle
+                    fill={colors[param]}
+                    color={colors[param]}
+                    size={12}
+                  />
+                  <p>{driver1Abbreviation}</p>
+                  <p>{`${all_values[`d1${param}`]}${unit[param]}`}</p>
                 </div>
-              )}
+                {d2 && (
+                  <div className="flex items-center justify-start gap-2 flex-1">
+                    <Circle color={colors[param]} size={12} />
+                    <p>{driver2Abbreviation}</p>
+                    <p>{`${all_values[`d2${param}`]}${unit[param]}`}</p>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     );
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Circle, Share2, SlidersHorizontal, ZoomOut } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { DialogTrigger } from "react-aria-components";
 import {
@@ -144,6 +145,8 @@ function TelemetryChart({
     }
   };
 
+  const year = Number(useSearchParams().get("year"));
+
   return (
     <article className="w-full max-w-270 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-900 p-4 rounded-2xl select-none">
       <div className="w-full flex justify-between mb-3 gap-1">
@@ -182,12 +185,19 @@ function TelemetryChart({
                     onChange={(isSelected) => {
                       setShow((prev) => ({ ...prev, [item]: isSelected }));
                     }}
+                    isDisabled={item === "DRS" && year >= 2026}
                   >
                     {item}
                   </Switch>
                 ))}
-                <Switch isSelected={showCorner} onChange={setShowCorner}>
-                  {"Corners"}
+                <Switch
+                  isSelected={showCorner}
+                  onChange={setShowCorner}
+                  isDisabled={cornerData.length === 0}
+                >
+                  {cornerData.length === 0
+                    ? "Corner data not avalilable"
+                    : "Corners"}
                 </Switch>
               </div>
               <Separator />
@@ -227,6 +237,7 @@ function TelemetryChart({
               setZoomGraph={setZoomGraph}
               tooltipBehaviour={tooltipBehaviour}
               showCorner={showCorner}
+              year={year}
             />
           )
         );
@@ -244,6 +255,7 @@ const Chart = ({
   zoomGraph,
   tooltipBehaviour,
   showCorner,
+  year,
   setZoomGraph,
 }: ChartProps) => {
   const maxDistance = Math.max(
@@ -449,6 +461,14 @@ const Chart = ({
     compactDisplay: "short",
   });
 
+  if (year >= 2026 && dataKey === "DRS") {
+    return (
+      <p className="italic text-xs mt-4 mb-1">
+        {"Note: DRS Data not avalilable for 2026 season onwards"}
+      </p>
+    );
+  }
+
   return (
     <ResponsiveContainer height={getHeight()}>
       <LineChart
@@ -499,6 +519,7 @@ const Chart = ({
           strokeDasharray={strokeConfiguration.dasharray}
           animationEasing={animationConfiguration.easing}
           animationDuration={animationConfiguration.duration}
+          unit={getUnit()}
         />
         <CartesianGrid stroke={cartesianGridStroke} />
         <XAxis
@@ -547,6 +568,7 @@ const Chart = ({
                 driver1Abbreviation={driver1Abbreviation}
                 driver2Abbreviation={driver2Abbreviation || ""}
                 oneBigTooltip={tooltipBehaviour === "one"}
+                year={year}
               />
             )}
             cursor={{
@@ -558,6 +580,7 @@ const Chart = ({
         )}
 
         {showCorner &&
+          cornerData.length !== 0 &&
           cornerData.map((corner) => (
             <ReferenceLine
               key={corner.Number}
