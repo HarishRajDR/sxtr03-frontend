@@ -155,10 +155,12 @@ function TelemetryChart({
             <Circle fill={"#ffffff"} color={"#ffffff"} size={12} />
             <p>{driver1Abbreviation}</p>
           </div>
-          <div className="flex items-center gap-1">
-            <Circle color={"#ffffff"} size={12} />
-            <p>{driver2Abbreviation}</p>
-          </div>
+          {driver2Abbreviation && (
+            <div className="flex items-center gap-1">
+              <Circle color={"#ffffff"} size={12} />
+              <p>{driver2Abbreviation}</p>
+            </div>
+          )}
         </div>
         <div className="flex gap-1">
           <Button
