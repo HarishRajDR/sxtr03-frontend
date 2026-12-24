@@ -3,8 +3,10 @@
 import { Info } from "lucide-react";
 import Image from "next/image";
 import { TooltipTrigger } from "react-aria-components";
-import { Button } from "@/components/ui/Button";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { Button, button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { Link } from "./ui/Link";
 
 function Header() {
   return (
@@ -18,7 +20,14 @@ function Header() {
       />
       <div className="flex gap-1">
         <TooltipTrigger>
-          <Button variant="quiet" aria-label="Source Code">
+          <Link
+            href="https://github.com/HarishRajDR/sxtr03-frontend"
+            target="_blank"
+            aria-label="Source Code"
+            className={composeRenderProps("", (className, renderProps) =>
+              button({ ...renderProps, variant: "quiet", className }),
+            )}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -35,7 +44,7 @@ function Header() {
                 clipRule="evenodd"
               />
             </svg>
-          </Button>
+          </Link>
           <Tooltip placement="bottom">{"Github"}</Tooltip>
         </TooltipTrigger>
 

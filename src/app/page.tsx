@@ -4,8 +4,10 @@ import { ChevronsRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, ViewTransition } from "react";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import { useDetails } from "@/components/DetailsProvider";
-import { Button } from "@/components/ui/Button";
+import { Button, button } from "@/components/ui/Button";
+import { Link } from "@/components/ui/Link";
 
 export default function Home() {
   const router = useRouter();
@@ -32,7 +34,15 @@ export default function Home() {
               <span>{"Start Tool"}</span>
               <ChevronsRight size={16} />
             </Button>
-            <Button variant="secondary">
+            <Link
+              href="https://github.com/HarishRajDR/sxtr03-frontend"
+              target="_blank"
+              className={composeRenderProps(
+                "no-underline",
+                (className, renderProps) =>
+                  button({ ...renderProps, variant: "secondary", className }),
+              )}
+            >
               <Image
                 src={"/static/images/github.svg"}
                 alt="GitHub logo"
@@ -40,7 +50,7 @@ export default function Home() {
                 height={16}
               />
               <span>{"GitHub"}</span>
-            </Button>
+            </Link>
           </div>
         </div>
         <footer className="flex justify-between">

@@ -15,7 +15,7 @@ export interface ButtonProps extends RACButtonProps {
   variant?: "primary" | "secondary" | "destructive" | "quiet";
 }
 
-const button = tv({
+export const button = tv({
   extend: focusRing,
   base: "relative inline-flex items-center justify-center gap-2 flex-shrink-0 border border-white/10 h-9 box-border px-3.5 py-0 [&:has(>svg:only-child)]:px-0 [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:w-8 font-sans font-medium text-sm text-center transition rounded-xl cursor-pointer [-webkit-tap-highlight-color:transparent] data-[pressed]:scale-98",
   variants: {
