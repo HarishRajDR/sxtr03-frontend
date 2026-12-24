@@ -561,6 +561,7 @@ const Chart = ({
           domain={yDomain}
           allowDataOverflow={yDomain !== undefined}
           padding={{ bottom: 25, top: 25 }}
+          reversed={dataKey === "DRS"} // For some reason, the OFF in DRS is always on top.
         />
         {tooltipBehaviour !== "disable" && (
           <Tooltip
