@@ -168,11 +168,17 @@ function TelemetryChart({
             onClick={zoomOut}
             isDisabled={!isZoomed}
             variant="secondary"
+            aria-label="Zoom Out the chart"
           >
             <ZoomOut size={16} strokeWidth={3} />
           </Button>
           <DialogTrigger>
-            <Button type="button" variant="secondary">
+            <Button
+              type="button"
+              variant="secondary"
+              aria-label="Chart Settings"
+              aria-details="Change visibility of various parameters and the behabiour of chart tooltips"
+            >
               <SlidersHorizontal size={16} strokeWidth={3} />
             </Button>
             <Popover className="flex flex-col gap-2 p-4">
@@ -220,6 +226,7 @@ function TelemetryChart({
             onClick={() =>
               navigator.clipboard.writeText(window.location.toString())
             }
+            aria-label="Share button"
           >
             <Share2 size={16} strokeWidth={3} />
           </Button>

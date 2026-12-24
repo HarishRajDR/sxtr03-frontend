@@ -12,13 +12,13 @@ function Header() {
       <Image
         src={"/static/images/logo.svg"}
         alt={"Sector 03 logo"}
-        width={145.45}
+        width={145}
         height={16}
         loading="eager"
       />
       <div className="flex gap-1">
         <TooltipTrigger>
-          <Button variant="quiet">
+          <Button variant="quiet" aria-label="Source Code">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -40,7 +40,7 @@ function Header() {
         </TooltipTrigger>
 
         <TooltipTrigger>
-          <Button variant="quiet">
+          <Button variant="quiet" aria-label="More Info about Sector 03">
             <Info size={16} />
           </Button>
           <Tooltip placement="bottom">{"More info"}</Tooltip>

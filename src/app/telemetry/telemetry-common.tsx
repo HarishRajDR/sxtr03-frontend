@@ -120,11 +120,14 @@ export const LapTime = ({ lapDetails }: { lapDetails: LapDetails }) => {
   return (
     <PreviewTrigger>
       <Focusable>
-        <div className="bg-white w-full flex items-center justify-center px-5 py-3 rounded-full cursor-pointer">
+        <button
+          type="button"
+          className="bg-white w-full flex items-center justify-center px-5 py-3 rounded-full cursor-pointer"
+        >
           <p className="font-black text-black text-3xl text-center font-watch">
             {lapTimeFormatter(lapDetails.LapTime)}
           </p>
-        </div>
+        </button>
       </Focusable>
       <Popover
         className="flex flex-col gap-1 px-3 py-1.5 font-mono"
@@ -181,15 +184,15 @@ export const TyreCompound = ({
   return (
     <PreviewTrigger>
       <Focusable>
-        <div
+        <button
+          type="button"
           className={twMerge(
             "cursor-pointer text-center rounded-full px-2 py-1 text-sm font-black",
             getCompoundStyles(),
           )}
-          role="tooltip"
         >
           <p>{compound}</p>
-        </div>
+        </button>
       </Focusable>
       <Popover className="px-3 py-1.5" placement="bottom">
         <p className="font-mono uppercase text-xs">{"Tyre Life"}</p>
@@ -271,9 +274,12 @@ export const LapNumber = ({
   return (
     <PreviewTrigger>
       <Focusable>
-        <div className="cursor-pointer text-center rounded-full px-2 py-1 text-sm font-black flex-1 text-black bg-fuchsia-200">
+        <button
+          type="button"
+          className="cursor-pointer text-center rounded-full px-2 py-1 text-sm font-black flex-1 text-black bg-fuchsia-200"
+        >
           {`Lap ${lapNumber}`}
-        </div>
+        </button>
       </Focusable>
       <Popover className="px-3 py-1.5" placement="bottom">
         <p className="font-mono uppercase text-xs">{"Track Status"}</p>
