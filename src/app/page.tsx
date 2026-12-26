@@ -26,7 +26,7 @@ export default function Home() {
           </h1>
           <p className="lg:w-[80%]">
             {
-              "Explore the numbers behind every lap with interactive telemetry, driver comparisons, and race data built for the curious."
+              "Explore the numbers behind every lap with interactive telemetry, driver comparisons built for the curious."
             }
           </p>
           <div className="flex gap-3 mt-5">

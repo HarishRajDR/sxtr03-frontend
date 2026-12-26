@@ -1,0 +1,20 @@
+import {
+  type DialogProps,
+  Heading,
+  Dialog as RACDialog,
+} from "react-aria-components/Dialog";
+import { twMerge } from "tailwind-merge";
+
+export function Dialog(props: DialogProps) {
+  return (
+    <RACDialog
+      {...props}
+      className={twMerge(
+        "outline-0 box-border p-6 [[data-placement]>&]:p-4 max-h-[inherit] overflow-auto relative",
+        props.className,
+      )}
+    />
+  );
+}
+
+export { Heading };
