@@ -1,8 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import TelemetryContentCM from "./telemetry-content-cm";
-import TelemetryContentIM from "./telemetry-content-im";
+import TelemetryContentCM from "../../components/Telemetry/telemetry-content-cm";
+import TelemetryContentIM from "../../components/Telemetry/telemetry-content-im";
 
 function TelemetryPage() {
   const params = useSearchParams();
