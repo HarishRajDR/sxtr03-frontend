@@ -2,8 +2,9 @@
 
 import { CodeXml, Flag, Info, Server } from "lucide-react";
 import Image from "next/image";
-import { DialogTrigger, TooltipTrigger } from "react-aria-components";
+import { TooltipTrigger } from "react-aria-components";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { DialogTrigger } from "react-aria-components/Modal";
 import { twMerge } from "tailwind-merge";
 import { Button, button } from "@/components/ui/Button";
 import { Tooltip } from "@/components/ui/Tooltip";
