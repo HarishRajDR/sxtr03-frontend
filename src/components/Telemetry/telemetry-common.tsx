@@ -1,3 +1,5 @@
+"use client";
+
 import {
   CircleQuestionMark,
   Flag as FlagLucide,

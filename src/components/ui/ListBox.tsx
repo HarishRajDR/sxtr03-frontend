@@ -1,3 +1,5 @@
+"use client";
+
 import { Check } from "lucide-react";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import {
